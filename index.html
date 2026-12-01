@@ -5,8 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/png" href="favicon1.png">
 <title>Premium Hair Claw Clips Manufacturer | Daily Hairclip</title>
-<meta name="description" content="Discover elegant PC hair claw clips. We are a leading manufacturer and wholesaler offering custom high-end hair accessories for global partners.">
+<meta name="description" content="Discover elegant PC, Acetate, and TPEE hair claw clips. We are a leading manufacturer and wholesaler offering custom high-end hair accessories.">
 <link rel="stylesheet" href="style.css">
+<style>
+  /* 首页专属：Banner高度与锚点平滑滚动 */
+  html { scroll-behavior: smooth; }
+  .banner-slider { height: 100vh; min-height: 600px; }
+  
+  /* 简短 About */
+  .home-about { padding: 80px 0; background: var(--bg); }
+  .home-about p { color: var(--ink-soft); font-size: 1.05rem; margin-bottom: 20px; text-align: center; line-height: 1.9; }
+  
+  /* Our Collections 大图分类网格 */
+  .home-collections { padding: 80px 0; background: var(--bg-alt); scroll-margin-top: 80px; }
+  .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 40px; }
+  .cat-card { background: var(--warm-gray); text-align: center; padding-bottom: 20px; transition: transform 0.3s; display: flex; flex-direction: column; text-decoration: none; }
+  .cat-card:hover { transform: translateY(-5px); }
+  .cat-card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; mix-blend-mode: multiply; margin-bottom: 20px; }
+  .cat-card h3 { font-size: 1.2rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink); }
+  
+  /* 首页 Contact */
+  .home-contact { padding: 100px 0; background: var(--bg); text-align: center; scroll-margin-top: 80px; }
+  
+  @media (max-width: 860px) {
+    .cat-grid { grid-template-columns: 1fr; gap: 30px; }
+  }
+</style>
 </head>
 <body>
 
@@ -16,25 +40,24 @@
     <li><a href="index.html">Home</a></li>
     <li><a href="about.html">About</a></li>
     <li>
-      <a href="products.html" id="nav-products">Products</a>
+      <!-- 点击直接跳到首页的分类区 #collections -->
+      <a href="#collections" id="nav-products">Products</a>
       <ul class="dropdown-content" id="dropdown-menu">
-        <li><a href="products.html#cat-pc">PC HAIR CLAW</a></li>
-        <li><a href="products.html#cat-acetate">ACETATE HAIR CLAW</a></li>
-        <li><a href="products.html#cat-tpee">TPEE HAIR CLAW</a></li>
-        <li><a href="products.html#cat-creative">CREATIVE HAIR CLAW</a></li>
-        <li><a href="products.html#cat-charming">CHARMING HAIR CLIP</a></li>
-        <li><a href="products.html#cat-others">OTHERS</a></li>
+        <li><a href="category-pc.html">PC HAIR CLAW</a></li>
+        <li><a href="category-acetate.html">ACETATE HAIR CLAW</a></li>
+        <li><a href="category-tpee.html">TPEE HAIR CLAW</a></li>
+        <li><a href="category-creative.html">CREATIVE HAIR CLAW</a></li>
+        <li><a href="category-charming.html">CHARMING HAIR CLIP</a></li>
+        <li><a href="category-others.html">OTHERS</a></li>
       </ul>
     </li>
     <li><a href="blog.html">Blog</a></li>
-    <li><a href="contact.html">Contact</a></li>
+    <li><a href="#contact">Contact</a></li>
   </ul>
-  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
+  <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
 </nav>
 
-<!-- Banner 轮播区 -->
+<!-- Banner 轮播图 -->
 <header id="home" class="banner-slider">
   <div class="slide active" style="background-image: url('banner7.jpg');"></div>
   <div class="slide" style="background-image: url('banner8.jpg');"></div>
@@ -46,80 +69,113 @@
   </div>
 </header>
 
-<!-- 首页精简 About 引入 -->
-<section class="about">
+<!-- 简短 About 介绍 -->
+<section class="home-about">
   <div class="container narrow">
-    <p class="hi">Hi there,</p>
-    <p>Luquan Gewu Zhixiang E-commerce Company is a professional manufacturer and wholesaler of premium hair claws, built around a mature, elegant aesthetic...</p>
-    <p class="signature">XOXO, Ben</p>
+    <p>Luquan Gewu Zhixiang E-commerce Company is a professional manufacturer and wholesaler of premium hair claws, built around a mature, elegant aesthetic. We offer custom services tailored to your brand requirements.</p>
+    <p style="font-style: italic; text-align: right;">XOXO, Ben</p>
   </div>
 </section>
 
-<!-- 精选分类展示（引导去分类页） -->
-<section class="materials">
+<!-- Our Collections (大图分类) -->
+<section id="collections" class="home-collections">
   <div class="container">
+    <span class="section-label">Selected Pieces</span>
     <h2 class="section-title">Our Collections</h2>
-    <div class="material-row">
-      <div class="material-image"><img src="pc-claw.jpg" alt="PC hair claw"></div>
-      <div class="material-text">
-        <h2>PC Hair Claw</h2>
-        <p>Crafted from premium polycarbonate for a smooth, durable finish.</p>
-        <br>
-        <a href="products.html#cat-pc" style="border-bottom: 1px solid #111; padding-bottom: 2px; font-size: 0.9rem; letter-spacing: 0.1em; text-transform: uppercase;">View Collection</a>
+    
+    <div class="cat-grid">
+      <a href="category-pc.html" class="cat-card">
+        <img src="pc-material-solid-color-chic-crocodile-pattern-glossy-hair-claw-clip-for-women-1.jpg" alt="PC Hair Claw">
+        <h3>PC Hair Claw</h3>
+      </a>
+      <a href="category-acetate.html" class="cat-card">
+        <img src="cherry-acetate-hair-claw-clip-2.jpg" alt="Acetate Hair Claw">
+        <h3>Acetate Hair Claw</h3>
+      </a>
+      <a href="category-tpee.html" class="cat-card">
+        <img src="triangle-shape-hair-claw-1.jpg" alt="TPEE Hair Claw">
+        <h3>TPEE Hair Claw</h3>
+      </a>
+      <a href="category-creative.html" class="cat-card">
+        <img src="leopard-print-retro-hair-claw-1.jpg" alt="Creative Hair Claw">
+        <h3>Creative Hair Claw</h3>
+      </a>
+      <a href="category-charming.html" class="cat-card">
+        <img src="czech-stone-swan-shaped-side-hair-clip-1.jpg" alt="Charming Hair Clip">
+        <h3>Charming Hair Clip</h3>
+      </a>
+      <a href="category-others.html" class="cat-card">
+        <img src="pearlescent-acetate-fruit-shape-cute-air-cushion-brush-1.jpg" alt="Others">
+        <h3>Others</h3>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 联系方式 -->
+<section id="contact" class="home-contact">
+  <div class="container narrow">
+    <span class="section-label">Get in Touch</span>
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-list">
+      <div class="contact-item">
+        <span class="label">Company</span>
+        <span class="value">Luquan Gewu Zhixiang E-commerce Company</span>
+      </div>
+      <div class="contact-item">
+        <span class="label">Address</span>
+        <span class="value">No.160 Longquan Road, Shijiazhuang City, China.</span>
+      </div>
+      <div class="contact-item">
+        <span class="label">Phone</span>
+        <a class="value" href="tel:+8613930449578">0086 139 3044 9578</a>
+      </div>
+      <div class="contact-item">
+        <span class="label">Email</span>
+        <a class="value" href="mailto:ben@dailyhairclip.com">ben@dailyhairclip.com</a>
       </div>
     </div>
-    <div class="material-row reverse">
-      <div class="material-image"><img src="cellulose-acetate-hair-claw.jpg" alt="Cellulose acetate hair claw"></div>
-      <div class="material-text">
-        <h2>Cellulose Acetate Hair Claw</h2>
-        <p>Derived from natural cellulose, eco-friendly with premium texture.</p>
-        <br>
-        <a href="products.html#cat-acetate" style="border-bottom: 1px solid #111; padding-bottom: 2px; font-size: 0.9rem; letter-spacing: 0.1em; text-transform: uppercase;">View Collection</a>
-      </div>
-    </div>
+    <a class="instagram" href="http://instagram.com/dailyhairclip" target="_blank" rel="noopener">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+    </a>
   </div>
 </section>
 
 <footer>© 2025 Luquan Gewu Zhixiang E-commerce Company. All rights reserved.</footer>
 
 <script>
-  // 简单的导航栏交互
-  const nav = document.getElementById('nav');
-  const navToggle = document.getElementById('navToggle');
-  const dropdownMenu = document.getElementById('dropdown-menu');
-  const navProducts = document.getElementById('nav-products');
-
-  window.addEventListener('scroll', () => {
-    if(window.scrollY > 80){ nav.classList.add('scrolled'); } 
-    else { nav.classList.remove('scrolled'); }
-  });
-
-  navToggle.addEventListener('click', () => {
-    nav.classList.toggle('open');
-    if (!nav.classList.contains('open')) {
-      dropdownMenu.classList.remove('active');
-      navProducts.classList.remove('arrow-up');
-    }
-  });
-
-  navProducts.addEventListener('click', (e) => {
-    if (window.innerWidth <= 860) {
+  // 导航栏交互
+  const nav = document.getElementById('nav'), navToggle = document.getElementById('navToggle'), dropdownMenu = document.getElementById('dropdown-menu'), navProducts = document.getElementById('nav-products');
+  navToggle.addEventListener('click', () => nav.classList.toggle('open'));
+  
+  navProducts.addEventListener('click', (e) => { 
+    if (window.innerWidth <= 860) { 
       e.preventDefault(); 
-      dropdownMenu.classList.toggle('active');            
-      navProducts.classList.toggle('arrow-up');           
-    }
+      dropdownMenu.classList.toggle('active'); 
+      navProducts.classList.toggle('arrow-up'); 
+    } 
   });
 
-  // Banner 轮播逻辑
-  const slides = document.querySelectorAll('.slide');
-  const dots = document.querySelectorAll('.dot');
+  // 移动端点击导航链接后自动收起菜单
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', (e) => {
+      if (window.innerWidth <= 860) {
+        if (link.closest('.dropdown-content') || link.id !== 'nav-products') {
+          nav.classList.remove('open');
+          dropdownMenu.classList.remove('active');
+          navProducts.classList.remove('arrow-up');
+        }
+      }
+    });
+  });
+
+  // Banner 轮播
+  const slides = document.querySelectorAll('.slide'), dots = document.querySelectorAll('.dot');
   let currentSlide = 0;
   setInterval(() => {
-    slides[currentSlide].classList.remove('active');
-    dots[currentSlide].classList.remove('active');
+    slides[currentSlide].classList.remove('active'); dots[currentSlide].classList.remove('active');
     currentSlide = (currentSlide + 1) % slides.length;
-    slides[currentSlide].classList.add('active');
-    dots[currentSlide].classList.add('active');
+    slides[currentSlide].classList.add('active'); dots[currentSlide].classList.add('active');
   }, 5000);
 </script>
 </body>
