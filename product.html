@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Detail | Daily Hairclip</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .product-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; padding: 150px 0 100px; align-items: start; }
+  .gallery { display: flex; flex-direction: column; }
+  .main-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; background: var(--warm-gray); mix-blend-mode: multiply; }
+  .thumbs { display: flex; gap: 10px; margin-top: 15px; overflow-x: auto; }
+  .thumbs img { width: 70px; height: 93px; object-fit: cover; cursor: pointer; border: 2px solid transparent; opacity: 0.6; mix-blend-mode: multiply; }
+  .thumbs img.active { border-color: var(--ink); opacity: 1; }
+  
+  .details h1 { font-size: 2.2rem; font-weight: 400; margin-bottom: 10px; }
+  .details .desc { color: var(--ink-soft); font-size: 1rem; margin-bottom: 30px; line-height: 1.8; }
+  .b2b { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 20px 0; margin-bottom: 30px; }
+  .b2b p { display: flex; justify-content: space-between; font-size: 0.95rem; margin-bottom: 10px; }
+  .b2b span:first-child { color: var(--muted); }
+  
+  .btn { display: block; width: 100%; padding: 18px; background: var(--ink); color: #fff; text-align: center; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; transition: 0.3s; border: none; cursor: pointer; }
+  .btn:hover { background: var(--accent); }
+
+  .lightbox { position: fixed; inset: 0; background: rgba(10,10,10,0.98); z-index: 9999; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: 0.3s; }
+  .lightbox.active { opacity: 1; visibility: visible; }
+  .lightbox img { max-width: 90vw; max-height: 90vh; object-fit: contain; }
+  .close-btn { position: absolute; top: 30px; right: 40px; color: #fff; font-size: 2rem; cursor: pointer; }
+
+  @media(max-width: 860px) { .product-wrap { grid-template-columns: 1fr; gap: 30px; } }
+</style>
+</head>
+<body>
+<nav class="nav scrolled" id="nav">
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li>
+      <a href="products.html" id="nav-products">Products</a>
+      <ul class="dropdown-content" id="dropdown-menu">
+        <li><a href="category-pc.html">PC HAIR CLAW</a></li>
+        <li><a href="category-acetate.html">ACETATE HAIR CLAW</a></li>
+      </ul>
+    </li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="container product-wrap" id="product-container">
+  <!-- JS 会在这里动态渲染产品内容 -->
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <span class="close-btn">&times;</span>
+  <img src="" id="lightboxImg">
+</div>
+
+<footer>© 2025 Luquan Gewu Zhixiang E-commerce Company. All rights reserved.</footer>
+
+<script src="data.js"></script>
+<script>
+  // 导航交互
+  const nav = document.getElementById('nav'), navToggle = document.getElementById('navToggle'), dropdownMenu = document.getElementById('dropdown-menu'), navProducts = document.getElementById('nav-products');
+  navToggle.addEventListener('click', () => nav.classList.toggle('open'));
+  navProducts.addEventListener('click', (e) => { if (window.innerWidth <= 860) { e.preventDefault(); dropdownMenu.classList.toggle('active'); navProducts.classList.toggle('arrow-up'); } });
+
+  // 核心逻辑：从网址里获取产品 ID，并渲染数据
+  const urlParams = new URLSearchParams(window.location.search);
+  const productId = urlParams.get('id');
+  const container = document.getElementById('product-container');
+
+  let currentProduct = null;
+  let currentIndex = 0;
+
+  function loadProduct() {
+    // 在所有分类里寻找名字（转换成URL格式后）匹配的产品
+    productCategories.forEach(cat => {
+      cat.series.forEach(series => {
+        const slug = series.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        if (slug === productId) {
+          currentProduct = series;
+        }
+      });
+    });
+
+    if (!currentProduct) {
+      container.innerHTML = `<h2 style="text-align:center; width:100%;">Product not found. <a href="products.html" style="border-bottom:1px solid #000;">Back to products</a></h2>`;
+      return;
+    }
+
+    // 生成页面 HTML
+    container.innerHTML = `
+      <div class="gallery">
+        <img src="${currentProduct.images[0].url}" class="main-img" id="mainImg" onclick="openLightbox(this.src)">
+        <div class="thumbs" id="thumbs">
+          ${currentProduct.images.map((img, i) => `
+            <img src="${img.url}" class="${i === 0 ? 'active' : ''}" onclick="changeImg(this, '${img.url}')">
+          `).join('')}
+        </div>
+      </div>
+      <div class="details">
+        <h1>${currentProduct.title}</h1>
+        <p class="desc">${currentProduct.desc}</p>
+        
+        <div class="b2b">
+          <p><span>Material:</span> <span>Premium PC/Acetate</span></p>
+          <p><span>MOQ:</span> <span>500 pcs</span></p>
+          <p><span>Customization:</span> <span>Logo / Color / Packaging</span></p>
+          <p><span>Lead Time:</span> <span>15-25 Days</span></p>
+        </div>
+
+        <a href="mailto:ben@dailyhairclip.com?subject=Inquiry for ${currentProduct.title}" class="btn">Get a Quote / Inquire Now</a>
+      </div>
+    `;
+  }
+
+  function changeImg(element, src) {
+    document.getElementById('mainImg').src = src;
+    document.querySelectorAll('#thumbs img').forEach(img => img.classList.remove('active'));
+    element.classList.add('active');
+  }
+
+  function openLightbox(src) {
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightbox').classList.add('active');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+  }
+
+  // 启动渲染
+  loadProduct();
+</script>
+</body>
+</html>

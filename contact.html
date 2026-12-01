@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="favicon1.png">
+<link rel="apple-touch-icon" href="favicon1.png">
+<title>Contact Us | Daily Hairclip</title>
+<meta name="description" content="Get in touch with Daily Hairclip. Contact us for wholesale inquiries, custom OEM/ODM services, and high-end hair claw clips.">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* 针对联系页的专属样式 */
+  .contact-page-wrapper {
+    padding-top: 180px; /* 留出顶部导航栏的空间 */
+    padding-bottom: 100px;
+    min-height: calc(100vh - 200px); /* 保证即使内容少，页脚也在最下方 */
+  }
+</style>
+</head>
+<body>
+
+<!-- 统一导航栏 -->
+<nav class="nav scrolled" id="nav">
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li>
+      <a href="products.html" id="nav-products">Products</a>
+      <ul class="dropdown-content" id="dropdown-menu">
+        <li><a href="products.html#cat-pc">PC HAIR CLAW</a></li>
+        <li><a href="products.html#cat-acetate">ACETATE HAIR CLAW</a></li>
+        <li><a href="products.html#cat-tpee">TPEE HAIR CLAW</a></li>
+        <li><a href="products.html#cat-creative">CREATIVE HAIR CLAW</a></li>
+        <li><a href="products.html#cat-charming">CHARMING HAIR CLIP</a></li>
+        <li><a href="products.html#cat-others">OTHERS</a></li>
+      </ul>
+    </li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- 联系内容区 -->
+<div class="contact-page-wrapper">
+  <section id="contact" class="contact">
+    <div class="container narrow">
+      <span class="section-label">Get in Touch</span>
+      <h2 class="section-title">Contact</h2>
+      <div class="contact-list">
+        <div class="contact-item">
+          <span class="label">Company</span>
+          <span class="value">Luquan Gewu Zhixiang E-commerce Company</span>
+        </div>
+        <div class="contact-item">
+          <span class="label">Address</span>
+          <span class="value">No.160 Longquan Road, Shijiazhuang City, China.</span>
+        </div>
+        <div class="contact-item">
+          <span class="label">Phone</span>
+          <a class="value" href="tel:+8613930449578">0086 139 3044 9578</a>
+        </div>
+        <div class="contact-item">
+          <span class="label">Email</span>
+          <a class="value" href="mailto:ben@dailyhairclip.com">ben@dailyhairclip.com</a>
+        </div>
+      </div>
+      
+      <a class="instagram" href="http://instagram.com/dailyhairclip" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </a>
+    </div>
+  </section>
+</div>
+
+<!-- 统一页脚 -->
+<footer>© 2025 Luquan Gewu Zhixiang E-commerce Company. All rights reserved.</footer>
+
+<script>
+  // 导航栏交互逻辑
+  const nav = document.getElementById('nav');
+  const navToggle = document.getElementById('navToggle');
+  const dropdownMenu = document.getElementById('dropdown-menu');
+  const navProducts = document.getElementById('nav-products');
+
+  // 移动端汉堡菜单开关
+  navToggle.addEventListener('click', () => {
+    nav.classList.toggle('open');
+    if (!nav.classList.contains('open')) {
+      dropdownMenu.classList.remove('active');
+      navProducts.classList.remove('arrow-up');
+    }
+  });
+
+  // 移动端 Products 下拉菜单
+  navProducts.addEventListener('click', (e) => {
+    if (window.innerWidth <= 860) {
+      e.preventDefault(); 
+      dropdownMenu.classList.toggle('active');            
+      navProducts.classList.toggle('arrow-up');           
+    }
+  });
+
+  // 滚动时导航栏变色（虽然内页默认已经是白底，加上防抖动）
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 80){
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.add('scrolled'); // 内页始终保持白底
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,603 @@
+const productCategories = [
+  {
+    id: "cat-pc",
+    title: "PC HAIR CLAW",
+    series: [
+      {
+        title: "Chic Glossy Hair Claw",
+        desc: "PC Material Solid Color Chic Crocodile Pattern Glossy Hair Claw Clip for Women",
+        images: [
+          { url: "pc-material-solid-color-chic-crocodile-pattern-glossy-hair-claw-clip-for-women-1.jpg", colorName: "1" },
+          { url: "pc-material-solid-color-chic-crocodile-pattern-glossy-hair-claw-clip-for-women-2.jpg", colorName: "2" },
+          { url: "pc-material-solid-color-chic-crocodile-pattern-glossy-hair-claw-clip-for-women-3.jpg", colorName: "3" },
+          { url: "pc-material-solid-color-chic-crocodile-pattern-glossy-hair-claw-clip-for-women-4.jpg", colorName: "4" },
+          { url: "pc-material-solid-color-chic-crocodile-pattern-glossy-hair-claw-clip-for-women-5.jpg", colorName: "5" },
+          { url: "pc-material-solid-color-chic-crocodile-pattern-glossy-hair-claw-clip-for-women-6.jpg", colorName: "6" },
+          { url: "pc-material-solid-color-chic-crocodile-pattern-glossy-hair-claw-clip-for-women-7.jpg", colorName: "12" }
+        ]
+      },
+      {
+        title: "Matte Frosted Hair Claw",
+        desc: "Elegant imitation crocodile leather matte frosted texture hair claw clip for mature women",
+        images: [
+          { url: "elegant-imitation-crocodile-leather-matte-frosted-texture-hair-claw-clip-for-mature-women-3.jpg", colorName: "1" },
+          { url: "elegant-imitation-crocodile-leather-matte-frosted-texture-hair-claw-clip-for-mature-women-2.jpg", colorName: "2" },
+          { url: "elegant-imitation-crocodile-leather-matte-frosted-texture-hair-claw-clip-for-mature-women-1.jpg", colorName: "12" }
+        ]
+      },
+      {
+        title: "Rectangle Elegant Hair Claw",
+        desc: "High glossy and matte surface for a refined look.",
+        images: [
+          { url: "rectangle-elegant-hair-claw-6.jpg", colorName: "1" },
+          { url: "rectangle-elegant-hair-claw-2.jpg", colorName: "2" },
+          { url: "rectangle-elegant-hair-claw-3.jpg", colorName: "3" },
+          { url: "rectangle-elegant-hair-claw-4.jpg", colorName: "4" },
+          { url: "rectangle-elegant-hair-claw-5.jpg", colorName: "5" },
+          { url: "rectangle-elegant-hair-claw-1.jpg", colorName: "6" },
+          { url: "rectangle-elegant-hair-claw-7.jpg", colorName: "7" },
+          { url: "rectangle-elegant-hair-claw-8.jpg", colorName: "8" },
+          { url: "rectangle-elegant-hair-claw-9.jpg", colorName: "9" },
+          { url: "rectangle-elegant-hair-claw-10.jpg", colorName: "10" },
+          { url: "rectangle-elegant-hair-claw-11.jpg", colorName: "11" },
+          { url: "rectangle-elegant-hair-claw-12.jpg", colorName: "12" }
+        ]
+      },
+      {
+        title: "Oversize Strong Hold Claw Clips",
+        desc: "Minimalist Oversize Strong Hold Claw Clips for Thick Hair",
+        images: [
+          { url: "minimalist-oversize-strong-hold-claw-clips-for-thick-hair-1.jpg", colorName: "1" },
+          { url: "minimalist-oversize-strong-hold-claw-clips-for-thick-hair-2.jpg", colorName: "2" },
+          { url: "minimalist-oversize-strong-hold-claw-clips-for-thick-hair-3.jpg", colorName: "2" },
+          { url: "minimalist-oversize-strong-hold-claw-clips-for-thick-hair-4.jpg", colorName: "2" },
+          { url: "minimalist-oversize-strong-hold-claw-clips-for-thick-hair-5.jpg", colorName: "2" },
+          { url: "minimalist-oversize-strong-hold-claw-clips-for-thick-hair-6.jpg", colorName: "2" },
+          { url: "minimalist-oversize-strong-hold-claw-clips-for-thick-hair-7.jpg", colorName: "2" },
+          { url: "minimalist-oversize-strong-hold-claw-clips-for-thick-hair-8.jpg", colorName: "2" },
+          { url: "minimalist-oversize-strong-hold-claw-clips-for-thick-hair-9.jpg", colorName: "2" },
+          { url: "minimalist-oversize-strong-hold-claw-clips-for-thick-hair-10.jpg", colorName: "12" }
+        ]
+      },
+      {
+        title: "Marble Texture Claw Clip",
+        desc: "Oversized multi colors marble texture hair claw clip",
+        images: [
+          { url: "oversized-multi-colors-marble-texture-hair-claw-clip-2.jpg", colorName: "1" },
+          { url: "oversized-multi-colors-marble-texture-hair-claw-clip-3.jpg", colorName: "2" },
+          { url: "oversized-multi-colors-marble-texture-hair-claw-clip-4.jpg", colorName: "2" },
+          { url: "oversized-multi-colors-marble-texture-hair-claw-clip-1.jpg", colorName: "12" }
+        ]
+      },
+      {
+        title: "Quiet Luxury Hair Claw",
+        desc: "Minimalist Vintage Imitation Marble Texture Hair Claw Clip, Quiet Luxury Hair Accessories for Ladies",
+        images: [
+          { url: "minimalist-vintage-imitation-marble-texture-hair-claw-clip-quiet-luxury-hair-accessories-for-ladies-3.jpg", colorName: "1" },
+          { url: "minimalist-vintage-imitation-marble-texture-hair-claw-clip-quiet-luxury-hair-accessories-for-ladies-1.jpg", colorName: "2" },
+          { url: "minimalist-vintage-imitation-marble-texture-hair-claw-clip-quiet-luxury-hair-accessories-for-ladies-2.jpg", colorName: "2" },
+          { url: "minimalist-vintage-imitation-marble-texture-hair-claw-clip-quiet-luxury-hair-accessories-for-ladies-4.jpg", colorName: "12" }
+        ]
+      },
+      {
+        title: "Bow Shaped Hair Claw Clip",
+        desc: "Elegant hair accessories for daily use.",
+        images: [
+          { url: "bow-shaped-hair-claw-clip-3.jpg", colorName: "1" },
+          { url: "bow-shaped-hair-claw-clip-1.jpg", colorName: "2" },
+          { url: "bow-shaped-hair-claw-clip-2.jpg", colorName: "3" },
+          { url: "bow-shaped-hair-claw-clip-4.jpg", colorName: "4" },
+          { url: "bow-shaped-hair-claw-clip-5.jpg", colorName: "11" },
+        ]
+      },
+      {
+        title: "French Style Hair Claw",
+        desc: "Caramel French Style Leopard Print Hair Claw Clip.",
+        images: [
+          { url: "caramel-french-style-leopard-print-hair-claw-3.jpg", colorName: "1" },
+          { url: "caramel-french-style-leopard-print-hair-claw-2.jpg", colorName: "1" },
+          { url: "caramel-french-style-leopard-print-hair-claw-1.jpg", colorName: "1" },
+          { url: "caramel-french-style-leopard-print-hair-claw-4.jpg", colorName: "1" },
+          { url: "caramel-french-style-leopard-print-hair-claw-5.jpg", colorName: "1" }
+        ]
+      },
+      {
+        title: "Minimalist Wave Hair Claw",
+        desc: "New design medium size wave shaped hair claw clip",
+        images: [
+          { url: "minimalist-wave-hair-claw-1.jpg", colorName: "1" },
+          { url: "minimalist-wave-hair-claw-2.jpg", colorName: "1" },
+          { url: "minimalist-wave-hair-claw-3.jpg", colorName: "1" },
+          { url: "minimalist-wave-hair-claw-4.jpg", colorName: "2" }
+        ]
+      },
+      {
+        title: "Dark Colored Large Hair Claw Clip",
+        desc: "Dark colors large hair claw clip for mature woman",
+        images: [
+          { url: "dark-colored-large-hair-claw-clip-3.jpg", colorName: "1" },
+          { url: "dark-colored-large-hair-claw-clip-2.jpg", colorName: "1" },
+          { url: "dark-colored-large-hair-claw-clip-1.jpg", colorName: "1" },
+          { url: "dark-colored-large-hair-claw-clip-4.jpg", colorName: "1" }
+        ]
+      },
+      {
+        title: "Flat Hair Clip",
+        desc: "Imitation crocodile pattern flat hair claw duckbill clip",
+        images: [
+          { url: "flat-hair-clip-3.jpg", colorName: "1" },
+          { url: "flat-hair-clip-4.jpg", colorName: "1" },
+          { url: "flat-hair-clip-1.jpg", colorName: "1" },
+          { url: "flat-hair-clip-2.jpg", colorName: "2" }
+        ]
+      },
+      {
+        title: "Bow Romantic Atmosphere Hair Claw",
+        desc: "Handmade gentle bow shaped hair claw clip.",
+        images: [
+          { url: "bow-romantic-atmosphere-hair-claw-1.jpg", colorName: "Soft Grey" },
+          { url: "bow-romantic-atmosphere-hair-claw-2.jpg", colorName: "Soft Grey" },
+          { url: "bow-romantic-atmosphere-hair-claw-3.jpg", colorName: "Soft Charcoal" },
+        ]
+      },
+      {
+        title: "Leopard Fabric Wrapping Claw Clip",
+        desc: "Retro leopard print handmade hair accessories.",
+        images: [
+          { url: "leopard-fabric-wrapping-claw-clip-2.jpg", colorName: "Soft Grey" },
+          { url: "leopard-fabric-wrapping-claw-clip-1.jpg", colorName: "Soft Charcoal" },
+        ]
+      }
+    ]
+  },
+  {
+    id: "cat-acetate",
+    title: "ACETATE HAIR CLAW",
+    series: [
+      {
+        title: "Cherry Acetate Hair Claw Clip",
+        desc: "Cherry Crystal Acetate Hair Claw for everyday elegance.",
+        images: [
+          { url: "cherry-acetate-hair-claw-clip-2.jpg", colorName: "Amber Tortoise" },
+          { url: "cherry-acetate-hair-claw-clip-3.jpg", colorName: "Dark Tortoise" },
+          { url: "cherry-acetate-hair-claw-clip-1.jpg", colorName: "Light Tortoise" }
+        ]
+      },
+      {
+        title: "Chic Acetate Hair Claw",
+        desc: "Heart Shaped Chic Medium Size Acetate Hair Claw",
+        images: [
+          { url: "heart-shaped-chic-medium-size-acetate-hair -claw-1.jpg", colorName: "Amber Tortoise" },
+          { url: "heart-shaped-chic-medium-size-acetate-hair -claw-2.jpg", colorName: "Amber Tortoise" },
+          { url: "heart-shaped-chic-medium-size-acetate-hair -claw-3.jpg", colorName: "Amber Tortoise" },
+          { url: "heart-shaped-chic-medium-size-acetate-hair -claw-4.jpg", colorName: "Amber Tortoise" },
+          { url: "heart-shaped-chic-medium-size-acetate-hair -claw-5.jpg", colorName: "Amber Tortoise" },
+        ]
+      },
+      {
+        title: "Acetate Hair Claw Clip",
+        desc: "Unique Design Elegant Acetate Hair Claw Clip",
+        images: [
+          { url: "unique-design-elegant-acetate-hair-claw-clip-1.jpg", colorName: "Amber Tortoise" },
+          { url: "unique-design-elegant-acetate-hair-claw-clip-2.jpg", colorName: "Amber Tortoise" },
+          { url: "unique-design-elegant-acetate-hair-claw-clip-3.jpg", colorName: "Amber Tortoise" },
+          { url: "unique-design-elegant-acetate-hair-claw-clip-4.jpg", colorName: "Light Tortoise" }
+        ]
+      },
+      {
+        title: "Flower Acetate Hair Claw Clip",
+        desc: "Sweet and Elegant Flower Shape Small Acetate Hair Claw Clip for Half-up Hairstyle",
+        images: [
+          { url: "sweet-and-elegant-flower-shape-small-acetate-hair-claw-clip-for-half-up-hairstyle-1.jpg", colorName: "Amber Tortoise" },
+          { url: "sweet-and-elegant-flower-shape-small-acetate-hair-claw-clip-for-half-up-hairstyle-2.jpg", colorName: "Amber Tortoise" },
+          { url: "sweet-and-elegant-flower-shape-small-acetate-hair-claw-clip-for-half-up-hairstyle-3.jpg", colorName: "Amber Tortoise" },
+          { url: "sweet-and-elegant-flower-shape-small-acetate-hair-claw-clip-for-half-up-hairstyle-4.jpg", colorName: "Amber Tortoise" },
+          { url: "sweet-and-elegant-flower-shape-small-acetate-hair-claw-clip-for-half-up-hairstyle-5.jpg", colorName: "Amber Tortoise" }
+        ]
+      },
+      {
+        title: "Shell Texture Hair Claw",
+        desc: "Various Colors Shell Texture Cellulose Hair Claw Clip",
+        images: [
+          { url: "various-colors-shell-texture-cellulose-hair-claw-clip-1.jpg", colorName: "Amber Tortoise" },
+          { url: "various-colors-shell-texture-cellulose-hair-claw-clip-2.jpg", colorName: "Amber Tortoise" },
+          { url: "various-colors-shell-texture-cellulose-hair-claw-clip-3.jpg", colorName: "Amber Tortoise" },
+          { url: "various-colors-shell-texture-cellulose-hair-claw-clip-4.jpg", colorName: "Amber Tortoise" },
+          { url: "various-colors-shell-texture-cellulose-hair-claw-clip-5.jpg", colorName: "Amber Tortoise" }
+        ]
+      },
+      {
+        title: "Tulip Hair Claw Clip",
+        desc: "Color Blocked Chic Tulip Acetate Hair Claw Clip",
+        images: [
+          { url: "color-blocked-chic-tulip-acetate-hair-claw-clip-1.jpg", colorName: "Amber Tortoise" },
+          { url: "color-blocked-chic-tulip-acetate-hair-claw-clip-2.jpg", colorName: "Amber Tortoise" },
+          { url: "color-blocked-chic-tulip-acetate-hair-claw-clip-3.jpg", colorName: "Amber Tortoise" },
+          { url: "color-blocked-chic-tulip-acetate-hair-claw-clip-4.jpg", colorName: "Amber Tortoise" },
+        ]
+      },
+      {
+        title: "Square Small Hair Claw",
+        desc: "Cellulose Acetate Hollowed Retro Square Small Hair Claw Clip",
+        images: [
+          { url: "cellulose-acetate-hollowed-retro-square-small-hair-claw-clip-1.jpg", colorName: "Amber Tortoise" },
+          { url: "cellulose-acetate-hollowed-retro-square-small-hair-claw-clip-2.jpg", colorName: "Amber Tortoise" },
+          { url: "cellulose-acetate-hollowed-retro-square-small-hair-claw-clip-3.jpg", colorName: "Amber Tortoise" },
+          { url: "cellulose-acetate-hollowed-retro-square-small-hair-claw-clip-4.jpg", colorName: "Amber Tortoise" },
+          { url: "cellulose-acetate-hollowed-retro-square-small-hair-claw-clip-5.jpg", colorName: "Amber Tortoise" },
+          { url: "cellulose-acetate-hollowed-retro-square-small-hair-claw-clip-6.jpg", colorName: "Amber Tortoise" },
+          { url: "cellulose-acetate-hollowed-retro-square-small-hair-claw-clip-7.jpg", colorName: "Amber Tortoise" },
+          { url: "cellulose-acetate-hollowed-retro-square-small-hair-claw-clip-8.jpg", colorName: "Amber Tortoise" },
+          { url: "cellulose-acetate-hollowed-retro-square-small-hair-claw-clip-9.jpg", colorName: "Amber Tortoise" },
+          { url: "cellulose-acetate-hollowed-retro-square-small-hair-claw-clip-10.jpg", colorName: "Amber Tortoise" }
+        ]
+      },
+      {
+        title: "Unique Acetate Hair Claw Clip",
+        desc: "Double C Crossed Acetate Pearl Hair Clip",
+        images: [
+          { url: "double-c-crossed-acetate-pearl-hair-clip-1.jpg", colorName: "Amber Tortoise" },
+          { url: "double-c-crossed-acetate-pearl-hair-clip-2.jpg", colorName: "Amber Tortoise" },
+          { url: "double-c-crossed-acetate-pearl-hair-clip-3.jpg", colorName: "Amber Tortoise" },
+          { url: "double-c-crossed-acetate-pearl-hair-clip-4.jpg", colorName: "Amber Tortoise" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "cat-tpee",
+    title: "TPEE HAIR CLAW",
+    series: [
+      {
+        title: "TPEE triangle Shape Hair Claw",
+        desc: "Matte solid color soft and safe TPEE hair claw clip",
+        images: [
+          { url: "triangle-shape-hair-claw-1.jpg", colorName: "Soft Cream" },
+          { url: "triangle-shape-hair-claw-2.jpg", colorName: "Soft Grey" },
+          { url: "triangle-shape-hair-claw-3.jpg", colorName: "Soft Grey" },
+          { url: "triangle-shape-hair-claw-4.jpg", colorName: "Soft Grey" },
+          { url: "triangle-shape-hair-claw-5.jpg", colorName: "Soft Grey" },
+          { url: "triangle-shape-hair-claw-6.jpg", colorName: "Soft Charcoal" }
+        ]
+      },
+      {
+        title: "TPEE Small Hair Claw",
+        desc: "Soft TPEE Small Four Teeth Hair Claw",
+        images: [
+          { url: "soft-tpee-small-four-teeth-hair-claw-5.jpg", colorName: "Soft Cream" },
+          { url: "soft-tpee-small-four-teeth-hair-claw-1.jpg", colorName: "Soft Cream" },
+          { url: "soft-tpee-small-four-teeth-hair-claw-2.jpg", colorName: "Soft Cream" },
+          { url: "soft-tpee-small-four-teeth-hair-claw-3.jpg", colorName: "Soft Cream" },
+          { url: "soft-tpee-small-four-teeth-hair-claw-4.jpg", colorName: "Soft Cream" },
+          { url: "soft-tpee-small-four-teeth-hair-claw-6.jpg", colorName: "Soft Cream" },
+          { url: "soft-tpee-small-four-teeth-hair-claw-7.jpg", colorName: "Soft Cream" },
+          { url: "soft-tpee-small-four-teeth-hair-claw-8.jpg", colorName: "Soft Cream" },
+          { url: "soft-tpee-small-four-teeth-hair-claw-9.jpg", colorName: "Soft Cream" }
+        ]
+      },
+      {
+        title: "Moon Shape Hair Claw",
+        desc: "Multi Colors Half Moon Shaped Soft Durable Hair Clip",
+        images: [
+          { url: "multi-colors-half-moon-shaped-soft-durable-hair-clip-4.jpg", colorName: "Soft Cream" },
+          { url: "multi-colors-half-moon-shaped-soft-durable-hair-clip-1.jpg", colorName: "Soft Grey" },
+          { url: "multi-colors-half-moon-shaped-soft-durable-hair-clip-2.jpg", colorName: "Soft Grey" },
+          { url: "multi-colors-half-moon-shaped-soft-durable-hair-clip-3.jpg", colorName: "Soft Grey" },
+          { url: "multi-colors-half-moon-shaped-soft-durable-hair-clip-5.jpg", colorName: "Soft Charcoal" }
+        ]
+      },
+      {
+        title: "Classic Flexible Hair Claw",
+        desc: "Large Size Classic Bone Shape TPEE Hair Claw",
+        images: [
+          { url: "large-size-classic-bone-shape-tpee-hair-claw-3.jpg", colorName: "Soft Cream" },
+          { url: "large-size-classic-bone-shape-tpee-hair-claw-1.jpg", colorName: "Soft Grey" },
+          { url: "large-size-classic-bone-shape-tpee-hair-claw-2.jpg", colorName: "Soft Grey" },
+          { url: "large-size-classic-bone-shape-tpee-hair-claw-4.jpg", colorName: "Soft Grey" },
+          { url: "large-size-classic-bone-shape-tpee-hair-claw-5.jpg", colorName: "Soft Grey" },
+          { url: "large-size-classic-bone-shape-tpee-hair-claw-6.jpg", colorName: "Soft Charcoal" }
+        ]
+      },
+      {
+        title: "Large Square Hair Claw",
+        desc: "Classic Large Square Block Soft TPEE Hair Claw Clip",
+        images: [
+          { url: "classic-large-square-block-soft-tpee-hair-claw-clip-5.jpg", colorName: "Soft Cream" },
+          { url: "classic-large-square-block-soft-tpee-hair-claw-clip-1.jpg", colorName: "Soft Grey" },
+          { url: "classic-large-square-block-soft-tpee-hair-claw-clip-2.jpg", colorName: "Soft Grey" },
+          { url: "classic-large-square-block-soft-tpee-hair-claw-clip-3.jpg", colorName: "Soft Grey" },
+          { url: "classic-large-square-block-soft-tpee-hair-claw-clip-4.jpg", colorName: "Soft Grey" },
+          { url: "classic-large-square-block-soft-tpee-hair-claw-clip-6.jpg", colorName: "Soft Charcoal" }
+        ]
+      },
+      {
+        title: "TPEE Flat Hair Clip",
+        desc: "Soft TPEE Flat Hair Clip",
+        images: [
+          { url: "soft-tpee-flat-hair-clip-1.jpg", colorName: "Soft Cream" },
+          { url: "soft-tpee-flat-hair-clip-2.jpg", colorName: "Soft Grey" },
+          { url: "soft-tpee-flat-hair-clip-3.jpg", colorName: "Soft Grey" },
+          { url: "soft-tpee-flat-hair-clip-4.jpg", colorName: "Soft Grey" },
+          { url: "soft-tpee-flat-hair-clip-5.jpg", colorName: "Soft Grey" },
+          { url: "soft-tpee-flat-hair-clip-6.jpg", colorName: "Soft Grey" },
+          { url: "soft-tpee-flat-hair-clip-7.jpg", colorName: "Soft Grey" },
+          { url: "soft-tpee-flat-hair-clip-8.jpg", colorName: "Soft Grey" },
+          { url: "soft-tpee-flat-hair-clip-9.jpg", colorName: "Soft Grey" },
+          { url: "soft-tpee-flat-hair-clip-10.jpg", colorName: "Soft Charcoal" }
+        ]
+      },
+      {
+        title: "Medium Square Hair Claw",
+        desc: "Multi Colored Classic Medium Size Soft Square Safe Hair Claw Clip",
+        images: [
+          { url: "multi-colored-classic-medium-size-soft-square-safe-hair-claw-clip-1.jpg", colorName: "Soft Cream" },
+          { url: "multi-colored-classic-medium-size-soft-square-safe-hair-claw-clip-2.jpg", colorName: "Soft Grey" },
+          { url: "multi-colored-classic-medium-size-soft-square-safe-hair-claw-clip-3.jpg", colorName: "Soft Grey" },
+          { url: "multi-colored-classic-medium-size-soft-square-safe-hair-claw-clip-4.jpg", colorName: "Soft Grey" },
+          { url: "multi-colored-classic-medium-size-soft-square-safe-hair-claw-clip-5.jpg", colorName: "Soft Grey" },
+          { url: "multi-colored-classic-medium-size-soft-square-safe-hair-claw-clip-6.jpg", colorName: "Soft Grey" },
+          { url: "multi-colored-classic-medium-size-soft-square-safe-hair-claw-clip-7.jpg", colorName: "Soft Charcoal" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "cat-creative",
+    title: "CREATIVE HAIR CLAW",
+    series: [
+      {
+        title: "Leopard Print Retro Hair Claw",
+        desc: "Creative Leopard Print Retro Hair Claw Clip",
+        images: [
+          { url: "leopard-print-retro-hair-claw-1.jpg", colorName: "Matte Sand" },
+          { url: "leopard-print-retro-hair-claw-2.jpg", colorName: "Matte Sand" },
+          { url: "leopard-print-retro-hair-claw-3.jpg", colorName: "Matte Sand" },
+          { url: "leopard-print-retro-hair-claw-4.jpg", colorName: "Matte Sand" },
+          { url: "leopard-print-retro-hair-claw-5.jpg", colorName: "Matte Sand" },
+          { url: "leopard-print-retro-hair-claw-6.jpg", colorName: "Matte Sand" }
+        ]
+      },
+      {
+        title: "Funny Cartoon Hair Claw",
+        desc: "Marine Animals Creative Hair Claw",
+        images: [
+          { url: "shark-shape-creative-hair-claw.jpg", colorName: "Matte Sand" },
+          { url: "pvc-marine-animals-creative-hair-claw-clip-2.jpg", colorName: "Matte Sand" },
+          { url: "pvc-marine-animals-creative-hair-claw-clip-3.jpg", colorName: "Matte Sand" },
+          { url: "pvc-marine-animals-creative-hair-claw-clip-4.jpg", colorName: "Matte Sand" },
+          { url: "pvc-marine-animals-creative-hair-claw-clip-5.jpg", colorName: "Matte Sand" },
+          { url: "pvc-marine-animals-creative-hair-claw-clip-6.jpg", colorName: "Matte Sand" },
+          { url: "pvc-marine-animals-creative-hair-claw-clip-7.jpg", colorName: "Matte Sand" },
+          { url: "pvc-marine-animals-creative-hair-claw-clip-8.jpg", colorName: "Matte Sand" },
+          { url: "pvc-marine-animals-creative-hair-claw-clip-9.jpg", colorName: "Matte Sand" },
+          { url: "pvc-marine-animals-creative-hair-claw-clip-10.jpg", colorName: "Matte Sand" },
+        ]
+      },
+      {
+        title: "Peacock Hair Claw",
+        desc: "Creative Retro Style Animal Shaped Peacock Hair Claw",
+        images: [
+          { url: "creative-retro-style-animal-shaped-peacock-hair-claw.jpg", colorName: "Matte Sand" },
+        ]
+      },
+      {
+        title: "Fruit Hair Claw",
+        desc: "Cartoon Fruit Plaid Pattern Hair Claw",
+        images: [
+          { url: "cartoon-fruit-plaid-pattern-hair-claw-1.jpg", colorName: "Matte Sand" },
+          { url: "cartoon-fruit-plaid-pattern-hair-claw-2.jpg", colorName: "Matte Sand" },
+          { url: "cartoon-fruit-plaid-pattern-hair-claw-3.jpg", colorName: "Matte Sand" },
+          { url: "cartoon-fruit-plaid-pattern-hair-claw-4.jpg", colorName: "Matte Sand" },
+          { url: "cartoon-fruit-plaid-pattern-hair-claw-5.jpg", colorName: "Matte Sand" }
+        ]
+      },
+      {
+        title: "Leopard Hair Claw",
+        desc: "Classic Leopard Elegant Square Hair Claw",
+        images: [
+          { url: "classic-leopard-elegant-square-hair-claw-5.jpg", colorName: "Matte Sand" },
+          { url: "classic-leopard-elegant-square-hair-claw-1.jpg", colorName: "Matte Sand" },
+          { url: "classic-leopard-elegant-square-hair-claw-2.jpg", colorName: "Matte Sand" },
+          { url: "classic-leopard-elegant-square-hair-claw-3.jpg", colorName: "Matte Sand" },
+          { url: "classic-leopard-elegant-square-hair-claw-4.jpg", colorName: "Matte Sand" }
+        ]
+      },
+      {
+        title: "Book Shaped Hair Claw",
+        desc: "Creative Color Book Shaped Hair Claw Clip",
+        images: [
+          { url: "creative-color-book-shaped-hair-claw-clip-1.jpg", colorName: "Matte Sand" },
+          { url: "creative-color-book-shaped-hair-claw-clip-2.jpg", colorName: "Matte Sand" },
+          { url: "creative-color-book-shaped-hair-claw-clip-3.jpg", colorName: "Matte Sand" }
+        ]
+      },
+      {
+        title: "Puppy Shaped Claw Clip",
+        desc: "Funny Puppy Shaped Claw Clip for Half-up Ponytail",
+        images: [
+          { url: "funny-puppy-shaped-claw-clip-for-half-up-ponytail-1.jpg", colorName: "Matte Sand" },
+          { url: "funny-puppy-shaped-claw-clip-for-half-up-ponytail-4.jpg", colorName: "Matte Sand" },
+          { url: "funny-puppy-shaped-claw-clip-for-half-up-ponytail-5.jpg", colorName: "Matte Sand" },
+          { url: "funny-puppy-shaped-claw-clip-for-half-up-ponytail-2.jpg", colorName: "Matte Sand" },
+          { url: "funny-puppy-shaped-claw-clip-for-half-up-ponytail-3.jpg", colorName: "Matte Ivory" }
+        ]
+      },
+      {
+        title: "Striped Hair Clip",
+        desc: "Ins British Style Striped Hair Clip",
+        images: [
+          { url: "ins-british-style-striped-hair-clip-5.jpg", colorName: "Matte Sand" },
+          { url: "ins-british-style-striped-hair-clip-4.jpg", colorName: "Matte Sand" },
+          { url: "ins-british-style-striped-hair-clip-3.jpg", colorName: "Matte Sand" },
+          { url: "ins-british-style-striped-hair-clip-2.jpg", colorName: "Matte Sand" },
+          { url: "ins-british-style-striped-hair-clip-1.jpg", colorName: "Matte Ivory" }
+        ]
+      },
+      {
+        title: "Pencil Shape Hair Claw",
+        desc: "Creative Leopard Print Cartoon Pencil Shape Hair Claw Clip",
+        images: [
+          { url: "creative-leopard-print-cartoon-pencil-shape-hair-claw-clip-3.jpg", colorName: "Matte Sand" },
+          { url: "creative-leopard-print-cartoon-pencil-shape-hair-claw-clip-1.jpg", colorName: "Matte Sand" },
+          { url: "creative-leopard-print-cartoon-pencil-shape-hair-claw-clip-2.jpg", colorName: "Matte Sand" },
+          { url: "creative-leopard-print-cartoon-pencil-shape-hair-claw-clip-4.jpg", colorName: "Matte Sand" },
+          { url: "creative-leopard-print-cartoon-pencil-shape-hair-claw-clip-6.jpg", colorName: "Matte Sand" },
+          { url: "creative-leopard-print-cartoon-pencil-shape-hair-claw-clip-5.jpg", colorName: "Matte Sand" }
+        ]
+      },
+      {
+        title: "Cat Shape Hair Claw",
+        desc: "Cute Animal Shaped Cat Hair Claw Clip",
+        images: [
+          { url: "cute-animal-shaped-cat-hair-claw-clip-5.jpg", colorName: "Matte Sand" },
+          { url: "cute-animal-shaped-cat-hair-claw-clip-1.jpg", colorName: "Matte Sand" },
+          { url: "cute-animal-shaped-cat-hair-claw-clip-2.jpg", colorName: "Matte Sand" },
+          { url: "cute-animal-shaped-cat-hair-claw-clip-3.jpg", colorName: "Matte Sand" },
+          { url: "cute-animal-shaped-cat-hair-claw-clip-4.jpg", colorName: "Matte Sand" },
+          { url: "cute-animal-shaped-cat-hair-claw-clip-6.jpg", colorName: "Matte Sand" }
+        ]
+      },
+    ]
+  },
+  {
+    id: "cat-charming",
+    title: "CHARMING HAIR CLIP",
+    series: [
+      {
+        title: "‌Crystal Side Hair Clip",
+        desc: "‌Czech Stone Swan Shaped Side Hair Clip",
+        images: [
+          { url: "‌czech-stone-swan-shaped-side-hair-clip-1.jpg", colorName: "Soft Black" },
+          { url: "‌czech-stone-swan-shaped-side-hair-clip-2.jpg", colorName: "Soft Black" },
+          { url: "‌czech-stone-swan-shaped-side-hair-clip-3.jpg", colorName: "Soft Black" },
+          { url: "‌czech-stone-swan-shaped-side-hair-clip-4.jpg", colorName: "Soft Black" },
+          { url: "‌czech-stone-swan-shaped-side-hair-clip-5.jpg", colorName: "Soft Black" },
+          { url: "‌czech-stone-swan-shaped-side-hair-clip-6.jpg", colorName: "Soft Black" }
+        ]
+      },
+      {
+        title: "Crystal Butterfly Hair Clip",
+        desc: "gold electroplating chic crystal butterfly hair clip",
+        images: [
+          { url: "gold-electroplating-chic-crystal-butterfly-hair-clip-1.jpg", colorName: "Soft Black" },
+          { url: "gold-electroplating-chic-crystal-butterfly-hair-clip-3.jpg", colorName: "Soft Black" },
+          { url: "gold-electroplating-chic-crystal-butterfly-hair-clip-2.jpg", colorName: "Soft Black" },
+          { url: "gold-electroplating-chic-crystal-butterfly-hair-clip-4.jpg", colorName: "Deep Brown" }
+        ]
+      },
+      {
+        title: "Sparkling Hair Clips",
+        desc: "Exquisite Sparkling Czech Stones Hair Clip",
+        images: [
+          { url: "exquisite-sparkling-czech-stones-hair-clip-2.jpg", colorName: "Soft Black" },
+          { url: "exquisite-sparkling-czech-stones-hair-clip-1.jpg", colorName: "Soft Black" },
+          { url: "exquisite-sparkling-czech-stones-hair-clip-3.jpg", colorName: "Soft Black" },
+          { url: "exquisite-sparkling-czech-stones-hair-clip-4.jpg", colorName: "Deep Brown" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "cat-others",
+    title: "OTHERS",
+    series: [
+      {
+        title: "Acetate Air Cushion Brush",
+        desc: "Pearlescent Acetate Fruit Shape Cute Air Cushion Brush",
+        images: [
+          { url: "pearlescent-acetate-fruit-shape-cute-air-cushion-brush-1.jpg", colorName: "Soft Grey" },
+          { url: "pearlescent-acetate-fruit-shape-cute-air-cushion-brush-2.jpg", colorName: "Soft Grey" },
+          { url: "pearlescent-acetate-fruit-shape-cute-air-cushion-brush-3.jpg", colorName: "Soft Grey" },
+          { url: "pearlescent-acetate-fruit-shape-cute-air-cushion-brush-4.jpg", colorName: "Soft Grey" },
+          { url: "pearlescent-acetate-fruit-shape-cute-air-cushion-brush-5.jpg", colorName: "Soft Grey" },
+          { url: "pearlescent-acetate-fruit-shape-cute-air-cushion-brush-6.jpg", colorName: "Soft Grey" }
+        ]
+      },
+      {
+        title: "Crystal Flower Headband",
+        desc: "wide edged baroque crystal flower headband",
+        images: [
+          { url: "wide-edged-baroque-crystal-flower-headband-2.jpg", colorName: "Soft Grey" },
+          { url: "wide-edged-baroque-crystal-flower-headband-3.jpg", colorName: "Soft Grey" },
+          { url: "wide-edged-baroque-crystal-flower-headband-1.jpg", colorName: "Soft Grey" },
+          { url: "wide-edged-baroque-crystal-flower-headband-4.jpg", colorName: "Soft Grey" },
+          { url: "wide-edged-baroque-crystal-flower-headband-5.jpg", colorName: "Soft Grey" },
+          { url: "wide-edged-baroque-crystal-flower-headband-6.jpg", colorName: "Soft Grey" },
+          { url: "wide-edged-baroque-crystal-flower-headband-7.jpg", colorName: "Soft Grey" }
+        ]
+      },
+      {
+        title: "Sparkling Headband",
+        desc: "Sponge Luxurious Sparkling High-Crown Headband",
+        images: [
+          { url: "sponge-luxurious-sparkling-high-crown-headband-1.jpg", colorName: "Soft Grey" },
+          { url: "sponge-luxurious-sparkling-high-crown-headband-2.jpg", colorName: "Soft Grey" },
+          { url: "sponge-luxurious-sparkling-high-crown-headband-3.jpg", colorName: "Soft Grey" },
+          { url: "sponge-luxurious-sparkling-high-crown-headband-4.jpg", colorName: "Soft Grey" },
+          { url: "sponge-luxurious-sparkling-high-crown-headband-5.jpg", colorName: "Soft Grey" },
+          { url: "sponge-luxurious-sparkling-high-crown-headband-6.jpg", colorName: "Soft Grey" },
+          { url: "sponge-luxurious-sparkling-high-crown-headband-7.jpg", colorName: "Soft Grey" },
+          { url: "sponge-luxurious-sparkling-high-crown-headband-8.jpg", colorName: "Soft Grey" },
+          { url: "sponge-luxurious-sparkling-high-crown-headband-9.jpg", colorName: "Soft Grey" }
+        ]
+      },
+      {
+        title: "Baroque Rhinestone Headband",
+        desc: "baroque palace style rhinestone inlaid velvet headband",
+        images: [
+          { url: "baroque-palace-style-rhinestone-inlaid-velvet-headband-4.jpg", colorName: "Soft Grey" },
+          { url: "baroque-palace-style-rhinestone-inlaid-velvet-headband-1.jpg", colorName: "Soft Grey" },
+          { url: "baroque-palace-style-rhinestone-inlaid-velvet-headband-2.jpg", colorName: "Soft Grey" },
+          { url: "baroque-palace-style-rhinestone-inlaid-velvet-headband-3.jpg", colorName: "Soft Grey" }
+        ]
+      },
+      {
+        title: "High Elasticity Hair Tie",
+        desc: "multi colored thick woven high elasticity hair tie",
+        images: [
+          { url: "multi-colored-thick-woven-high-elasticity-hair-tie-1.jpg", colorName: "Soft Grey" },
+          { url: "multi-colored-thick-woven-high-elasticity-hair-tie-2.jpg", colorName: "Soft Grey" },
+          { url: "multi-colored-thick-woven-high-elasticity-hair-tie-3.jpg", colorName: "Soft Grey" },
+          { url: "multi-colored-thick-woven-high-elasticity-hair-tie-4.jpg", colorName: "Soft Grey" },
+          { url: "multi-colored-thick-woven-high-elasticity-hair-tie-5.jpg", colorName: "Soft Grey" },
+          { url: "multi-colored-thick-woven-high-elasticity-hair-tie-6.jpg", colorName: "Soft Grey" },
+          { url: "multi-colored-thick-woven-high-elasticity-hair-tie-7.jpg", colorName: "Soft Grey" },
+          { url: "multi-colored-thick-woven-high-elasticity-hair-tie-8.jpg", colorName: "Soft Grey" },
+          { url: "multi-colored-thick-woven-high-elasticity-hair-tie-9.jpg", colorName: "Soft Grey" },
+          { url: "multi-colored-thick-woven-high-elasticity-hair-tie-10.jpg", colorName: "Soft Grey" }
+        ]
+      },
+      {
+        title: "Flower Hair Claw",
+        desc: "elegant rose flower hair claw clip",
+        images: [
+          { url: "elegant-rose-flower-hair-claw-clip-3.jpg", colorName: "Soft Grey" },
+          { url: "elegant-rose-flower-hair-claw-clip-1.jpg", colorName: "Soft Grey" },
+          { url: "elegant-rose-flower-hair-claw-clip-2.jpg", colorName: "Soft Grey" },
+          { url: "elegant-rose-flower-hair-claw-clip-4.jpg", colorName: "Soft Grey" },
+          { url: "elegant-rose-flower-hair-claw-clip-5.jpg", colorName: "Soft Grey" },
+          { url: "elegant-rose-flower-hair-claw-clip-6.jpg", colorName: "Soft Grey" },
+          { url: "elegant-rose-flower-hair-claw-clip-7.jpg", colorName: "Soft Grey" },
+          { url: "elegant-rose-flower-hair-claw-clip-8.jpg", colorName: "Soft Grey" },
+          { url: "elegant-rose-flower-hair-claw-clip-9.jpg", colorName: "Soft Grey" },
+          { url: "elegant-rose-flower-hair-claw-clip-10.jpg", colorName: "Soft Grey" },
+          { url: "elegant-rose-flower-hair-claw-clip-11.jpg", colorName: "Soft Grey" },
+          { url: "elegant-rose-flower-hair-claw-clip-12.jpg", colorName: "Soft Grey" }
+        ]
+      },
+      {
+        title: "Solid Color Velvet Scrunchies",
+        desc: "Autumn and Winter Lazy Style Solid Color Large Velvet Scrunchies",
+        images: [
+          { url: "autumn-and-winter-lazy-style-solid-color-large-velvet-scrunchies-1.jpg", colorName: "Soft Grey" },
+          { url: "autumn-and-winter-lazy-style-solid-color-large-velvet-scrunchies-2.jpg", colorName: "Soft Charcoal" },
+          { url: "autumn-and-winter-lazy-style-solid-color-large-velvet-scrunchies-3.jpg", colorName: "Soft Charcoal" },
+          { url: "autumn-and-winter-lazy-style-solid-color-large-velvet-scrunchies-4.jpg", colorName: "Soft Charcoal" },
+          { url: "autumn-and-winter-lazy-style-solid-color-large-velvet-scrunchies-5.jpg", colorName: "Soft Charcoal" },
+          { url: "autumn-and-winter-lazy-style-solid-color-large-velvet-scrunchies-6.jpg", colorName: "Soft Charcoal" },
+          { url: "autumn-and-winter-lazy-style-solid-color-large-velvet-scrunchies-7.jpg", colorName: "Soft Charcoal" }
+        ]
+      }
+    ]
+  }
+];

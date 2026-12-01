@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 修改点 1：改掉这里的标题 -->
+<title>Acetate Hair Claw Collection | Daily Hairclip</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding: 80px 0; }
+  .product-card { display: flex; flex-direction: column; cursor: pointer; }
+  .product-img-wrapper { width: 100%; aspect-ratio: 3/4; overflow: hidden; background: var(--warm-gray); margin-bottom: 15px; }
+  .product-img-wrapper img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; transition: transform 0.8s; }
+  .product-card:hover .product-img-wrapper img { transform: scale(1.04); }
+  .product-info { text-align: center; }
+  .product-info h3 { font-size: 1.1rem; font-weight: 400; margin-bottom: 6px; }
+  .product-info p { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase; }
+  @media (max-width: 860px) { .products-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
+</style>
+</head>
+<body>
+<nav class="nav scrolled" id="nav">
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li>
+      <a href="products.html" id="nav-products">Products</a>
+      <ul class="dropdown-content" id="dropdown-menu">
+        <li><a href="category-pc.html">PC HAIR CLAW</a></li>
+        <li><a href="category-acetate.html">ACETATE HAIR CLAW</a></li>
+        <li><a href="category-tpee.html">TPEE HAIR CLAW</a></li>
+        <li><a href="category-creative.html">CREATIVE HAIR CLAW</a></li>
+        <li><a href="category-charming.html">CHARMING HAIR CLIP</a></li>
+        <li><a href="category-others.html">OTHERS</a></li>
+      </ul>
+    </li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+</nav>
+
+<section class="container" style="padding-top: 150px; padding-bottom: 100px;">
+  <!-- 修改点 2：改掉这里的大标题 -->
+  <h1 class="section-title">Acetate Hair Claw Collection</h1>
+  <div class="products-grid" id="category-grid"></div>
+</section>
+
+<footer>© 2025 Luquan Gewu Zhixiang E-commerce Company. All rights reserved.</footer>
+
+<script src="data.js"></script>
+<script>
+  // 导航交互
+  const nav = document.getElementById('nav'), navToggle = document.getElementById('navToggle'), dropdownMenu = document.getElementById('dropdown-menu'), navProducts = document.getElementById('nav-products');
+  navToggle.addEventListener('click', () => nav.classList.toggle('open'));
+  navProducts.addEventListener('click', (e) => { if (window.innerWidth <= 860) { e.preventDefault(); dropdownMenu.classList.toggle('active'); navProducts.classList.toggle('arrow-up'); } });
+
+  // 修改点 3：改掉这里的分类 ID
+  const currentCategoryId = "cat-acetate"; 
+  
+  const gridContainer = document.getElementById('category-grid');
+  function renderCategoryProducts() {
+    const category = productCategories.find(cat => cat.id === currentCategoryId);
+    if (category) {
+      category.series.forEach((series) => {
+        const productId = series.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <a href="product.html?id=${productId}">
+            <div class="product-img-wrapper">
+              <img src="${series.images[0].url}" alt="${series.title}" loading="lazy">
+            </div>
+            <div class="product-info">
+              <h3>${series.title}</h3>
+              <p>${series.images.length} Colors Available</p>
+            </div>
+          </a>
+        `;
+        gridContainer.appendChild(card);
+      });
+    }
+  }
+  renderCategoryProducts();
+</script>
+</body>
+</html>
