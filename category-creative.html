@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- 修改点 1：改掉这里的标题 -->
+<link rel="icon" type="image/png" href="favicon1.png">
+<link rel="apple-touch-icon" href="favicon1.png">
 <title>Creative Hair Claw Collection | Daily Hairclip</title>
 <link rel="stylesheet" href="style.css">
 <style>
@@ -24,7 +25,7 @@
     <li><a href="index.html">Home</a></li>
     <li><a href="about.html">About</a></li>
     <li>
-      <a href="products.html" id="nav-products">Products</a>
+      <a href="index.html#collections" id="nav-products">Products</a>
       <ul class="dropdown-content" id="dropdown-menu">
         <li><a href="category-pc.html">PC HAIR CLAW</a></li>
         <li><a href="category-acetate.html">ACETATE HAIR CLAW</a></li>
@@ -35,13 +36,12 @@
       </ul>
     </li>
     <li><a href="blog.html">Blog</a></li>
-    <li><a href="contact.html">Contact</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
   </ul>
   <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
 </nav>
 
 <section class="container" style="padding-top: 150px; padding-bottom: 100px;">
-  <!-- 修改点 2：改掉这里的大标题 -->
   <h1 class="section-title">Creative Hair Claw Collection</h1>
   <div class="products-grid" id="category-grid"></div>
 </section>
@@ -50,12 +50,10 @@
 
 <script src="data.js"></script>
 <script>
-  // 导航交互
   const nav = document.getElementById('nav'), navToggle = document.getElementById('navToggle'), dropdownMenu = document.getElementById('dropdown-menu'), navProducts = document.getElementById('nav-products');
   navToggle.addEventListener('click', () => nav.classList.toggle('open'));
   navProducts.addEventListener('click', (e) => { if (window.innerWidth <= 860) { e.preventDefault(); dropdownMenu.classList.toggle('active'); navProducts.classList.toggle('arrow-up'); } });
 
-  // 修改点 3：改掉这里的分类 ID
   const currentCategoryId = "cat-creative"; 
   
   const gridContainer = document.getElementById('category-grid');
