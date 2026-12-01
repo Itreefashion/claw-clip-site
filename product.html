@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="favicon1.png">
+<link rel="apple-touch-icon" href="favicon1.png">
 <title>Product Detail | Daily Hairclip</title>
 <link rel="stylesheet" href="style.css">
 <style>
@@ -36,14 +38,18 @@
     <li><a href="index.html">Home</a></li>
     <li><a href="about.html">About</a></li>
     <li>
-      <a href="products.html" id="nav-products">Products</a>
+      <a href="index.html#collections" id="nav-products">Products</a>
       <ul class="dropdown-content" id="dropdown-menu">
         <li><a href="category-pc.html">PC HAIR CLAW</a></li>
         <li><a href="category-acetate.html">ACETATE HAIR CLAW</a></li>
+        <li><a href="category-tpee.html">TPEE HAIR CLAW</a></li>
+        <li><a href="category-creative.html">CREATIVE HAIR CLAW</a></li>
+        <li><a href="category-charming.html">CHARMING HAIR CLIP</a></li>
+        <li><a href="category-others.html">OTHERS</a></li>
       </ul>
     </li>
     <li><a href="blog.html">Blog</a></li>
-    <li><a href="contact.html">Contact</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
   </ul>
   <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
 </nav>
@@ -61,21 +67,17 @@
 
 <script src="data.js"></script>
 <script>
-  // 导航交互
   const nav = document.getElementById('nav'), navToggle = document.getElementById('navToggle'), dropdownMenu = document.getElementById('dropdown-menu'), navProducts = document.getElementById('nav-products');
   navToggle.addEventListener('click', () => nav.classList.toggle('open'));
   navProducts.addEventListener('click', (e) => { if (window.innerWidth <= 860) { e.preventDefault(); dropdownMenu.classList.toggle('active'); navProducts.classList.toggle('arrow-up'); } });
 
-  // 核心逻辑：从网址里获取产品 ID，并渲染数据
   const urlParams = new URLSearchParams(window.location.search);
   const productId = urlParams.get('id');
   const container = document.getElementById('product-container');
 
   let currentProduct = null;
-  let currentIndex = 0;
 
   function loadProduct() {
-    // 在所有分类里寻找名字（转换成URL格式后）匹配的产品
     productCategories.forEach(cat => {
       cat.series.forEach(series => {
         const slug = series.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -86,11 +88,10 @@
     });
 
     if (!currentProduct) {
-      container.innerHTML = `<h2 style="text-align:center; width:100%;">Product not found. <a href="products.html" style="border-bottom:1px solid #000;">Back to products</a></h2>`;
+      container.innerHTML = `<h2 style="text-align:center; width:100%;">Product not found. <a href="index.html#collections" style="border-bottom:1px solid #000;">Back to collections</a></h2>`;
       return;
     }
 
-    // 生成页面 HTML
     container.innerHTML = `
       <div class="gallery">
         <img src="${currentProduct.images[0].url}" class="main-img" id="mainImg" onclick="openLightbox(this.src)">
@@ -130,7 +131,6 @@
     document.getElementById('lightbox').classList.remove('active');
   }
 
-  // 启动渲染
   loadProduct();
 </script>
 </body>
