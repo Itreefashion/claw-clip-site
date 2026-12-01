@@ -16,6 +16,10 @@
   .product-info { text-align: center; }
   .product-info h3 { font-size: 1.1rem; font-weight: 400; margin-bottom: 6px; }
   .product-info p { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase; }
+  
+  /* 新增：排错提示框样式 */
+  .error-msg { text-align: center; color: red; padding: 50px; background: #fff0f0; border: 1px solid red; margin: 20px auto; max-width: 800px; }
+  
   @media (max-width: 860px) { .products-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
 </style>
 </head>
@@ -36,13 +40,17 @@
       </ul>
     </li>
     <li><a href="blog.html">Blog</a></li>
-    <li><a href="index.html#contact">Contact</a></li>
+    <!-- 修复点：Contact 改为指向独立页面，并新标签打开 -->
+    <li><a href="contact.html" target="_blank">Contact</a></li>
   </ul>
   <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
 </nav>
 
 <section class="container" style="padding-top: 150px; padding-bottom: 100px;">
   <h1 class="section-title">TPEE Hair Claw Collection</h1>
+  <!-- 用于显示报错信息的容器 -->
+  <div id="error-container"></div>
+  
   <div class="products-grid" id="category-grid"></div>
 </section>
 
@@ -55,30 +63,59 @@
   navProducts.addEventListener('click', (e) => { if (window.innerWidth <= 860) { e.preventDefault(); dropdownMenu.classList.toggle('active'); navProducts.classList.toggle('arrow-up'); } });
 
   const currentCategoryId = "cat-tpee"; 
-  
   const gridContainer = document.getElementById('category-grid');
+  const errorContainer = document.getElementById('error-container');
+
   function renderCategoryProducts() {
-    const category = productCategories.find(cat => cat.id === currentCategoryId);
-    if (category) {
-      category.series.forEach((series) => {
-        const productId = series.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-        const card = document.createElement('div');
-        card.className = 'product-card';
-        card.innerHTML = `
-          <a href="product.html?id=${productId}">
-            <div class="product-img-wrapper">
-              <img src="${series.images[0].url}" alt="${series.title}" loading="lazy">
-            </div>
-            <div class="product-info">
-              <h3>${series.title}</h3>
-              <p>${series.images.length} Colors Available</p>
-            </div>
-          </a>
-        `;
-        gridContainer.appendChild(card);
-      });
+    // 【排错检查 1】：检查 data.js 是否加载成功
+    if (typeof productCategories === 'undefined') {
+      errorContainer.innerHTML = `<div class="error-msg">
+        <h3>错误：找不到产品数据 (data.js)</h3>
+        <p>请检查：1. GitHub 仓库里有没有 <b>data.js</b> 文件；2. 文件名是否拼写正确，必须是全小写。</p>
+      </div>`;
+      return;
     }
+
+    const category = productCategories.find(cat => cat.id === currentCategoryId);
+    
+    // 【排错检查 2】：检查 data.js 里有没有 "cat-tpee" 这个 ID
+    if (!category) {
+      errorContainer.innerHTML = `<div class="error-msg">
+        <h3>错误：数据中找不到 ID 为 "${currentCategoryId}" 的分类</h3>
+        <p>请打开 data.js 检查，分类的 id 是否拼写成了 <b>"cat-tpee"</b>（注意大小写和连字符）。</p>
+      </div>`;
+      return;
+    }
+
+    // 【排错检查 3】：检查该分类下有没有产品
+    if (!category.series || category.series.length === 0) {
+      errorContainer.innerHTML = `<div class="error-msg">
+        <h3>提示：分类 "${currentCategoryId}" 下没有任何产品</h3>
+        <p>请检查 data.js 里该分类的 series 数组是不是空的。</p>
+      </div>`;
+      return;
+    }
+
+    // 正常渲染
+    category.series.forEach((series) => {
+      const productId = series.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <a href="product.html?id=${productId}">
+          <div class="product-img-wrapper">
+            <img src="${series.images[0].url}" alt="${series.title}" loading="lazy">
+          </div>
+          <div class="product-info">
+            <h3>${series.title}</h3>
+            <p>${series.images.length} Colors Available</p>
+          </div>
+        </a>
+      `;
+      gridContainer.appendChild(card);
+    });
   }
+  
   renderCategoryProducts();
 </script>
 </body>
