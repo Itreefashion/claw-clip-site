@@ -607,7 +607,7 @@ const blogData = [
     id: "how-to-choose-hair-claw",
     title: "How to Choose the Perfect Hair Claw for Your Hair Type",
     date: "December 2, 2026",
-    img: "rectangle-elegant-hair-claw-1.jpg",
+    img: "blog-hair-type.jpg",
     desc: "A hair claw clip is more than just a trendy accessory; it is a practical styling tool. Here is a practical guide to help you select the best hair claw.",
     content: `
       <p>A hair claw clip is more than just a trendy accessory; it is a practical styling tool that can make or break your daily routine. However, if you have ever experienced a clip sliding out of your hair or causing scalp discomfort, you know that not all clips are created equal. Choosing the right <strong>hair claw clip</strong> depends entirely on your hair type, length, and texture.</p>
@@ -628,7 +628,7 @@ const blogData = [
     id: "acetate-vs-pc",
     title: "Acetate vs. PC: Which Material is Better for Hair Claws?",
     date: "December 1, 2026",
-    img: "cherry-acetate-hair-claw-clip-1.jpg",
+    img: "blog-acetate-vs-pc.jpg",
     desc: "Understanding the differences between cellulose acetate and polycarbonate (PC) will help you choose the right hair claw for your needs.",
     content: `
       <p>When it comes to choosing <strong>premium hair accessories</strong>, the material of a hair claw clip plays a crucial role in its durability, appearance, and overall performance. In the market, two of the most popular materials are cellulose acetate and polycarbonate (PC). Both are high-quality materials, but they offer distinct advantages. Understanding the differences between <strong>acetate hair claws</strong> and <strong>premium PC hair claws</strong> will help you choose the right accessory for your specific needs or your next product line.</p>
@@ -652,7 +652,7 @@ const blogData = [
     id: "how-to-style-hair-claw",
     title: "5 Elegant Ways to Style Your Hair with Claw Clips",
     date: "November 28, 2026",
-    img: "bow-shaped-hair-claw-clip-1.jpg", // 建议换成一张展示发型的图片或者你们产品的图
+    img: "blog-5-styles.jpg", // 建议换成一张展示发型的图片或者你们产品的图
     desc: "The humble claw clip has made a massive comeback. Here are five sophisticated ways to style your hair using premium claw clips.",
     content: `
       <p>The humble claw clip has made a massive comeback, transforming from a basic bathroom accessory into a staple of modern, <strong>elegant hair accessories</strong>. Whether you are heading to the office, attending a dinner party, or simply running errands, a well-chosen hair claw can elevate your look in seconds.</p>
