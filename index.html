@@ -53,7 +53,6 @@
     <li><a href="index.html">Home</a></li>
     <li><a href="about.html">About</a></li>
     <li>
-      <!-- 核心修改：Products 不跳转 -->
       <a href="javascript:;" id="nav-products">Products</a>
       <ul class="dropdown-content" id="dropdown-menu">
         <li><a href="category-pc.html">PC HAIR CLAW</a></li>
@@ -65,7 +64,6 @@
       </ul>
     </li>
     <li><a href="blog.html">Blog</a></li>
-    <!-- 核心修改：Contact 当页跳转 contact.html -->
     <li><a href="contact.html">Contact</a></li>
   </ul>
   <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
@@ -140,16 +138,42 @@
     else { nav.classList.remove('scrolled'); }
   });
 
-  // Banner 轮播逻辑
-  const slides = document.querySelectorAll('.slide'), dots = document.querySelectorAll('.dot');
+  // ================= 核心修复：Banner 轮播逻辑 =================
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
   let currentSlide = 0;
-  setInterval(() => {
-    slides[currentSlide].classList.remove('active'); dots[currentSlide].classList.remove('active');
-    currentSlide = (currentSlide + 1) % slides.length;
-    slides[currentSlide].classList.add('active'); dots[currentSlide].classList.add('active');
-  }, 5000);
+  let slideInterval;
 
-  // 渲染最新博客
+  // 切换幻灯片函数
+  function showSlide(index) {
+    slides.forEach(s => s.classList.remove('active'));
+    dots.forEach(d => d.classList.remove('active'));
+    slides[index].classList.add('active');
+    dots[index].classList.add('active');
+    currentSlide = index;
+  }
+
+  // 自动播放函数
+  function startAutoPlay() {
+    slideInterval = setInterval(() => {
+      let nextIndex = (currentSlide + 1) % slides.length;
+      showSlide(nextIndex);
+    }, 5000);
+  }
+
+  // 给每一个圆点绑定点击事件
+  dots.forEach((dot, index) => {
+    dot.addEventListener('click', () => {
+      clearInterval(slideInterval); // 点击时先停止自动播放，防止冲突
+      showSlide(index);             // 切换到点击的图片
+      startAutoPlay();              // 重新开始自动播放
+    });
+  });
+
+  // 初始化启动自动播放
+  startAutoPlay();
+
+  // ================= 渲染最新博客 =================
   const blogGrid = document.getElementById('home-blog-grid');
   if (typeof blogData !== 'undefined') {
     blogData.slice(0, 6).forEach(blog => {
