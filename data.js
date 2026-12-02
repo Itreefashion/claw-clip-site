@@ -627,7 +627,7 @@ const blogData = [
   {
     id: "acetate-vs-pc",
     title: "Acetate vs. PC: Which Material is Better for Hair Claws?",
-    date: "December 10, 2026",
+    date: "December 1, 2026",
     img: "cherry-acetate-hair-claw-clip-1.jpg",
     desc: "Understanding the differences between cellulose acetate and polycarbonate (PC) will help you choose the right hair claw for your needs.",
     content: `
