@@ -180,6 +180,19 @@
 
 <script src="data.js"></script>
 <script>
+    // 自动从 HTML 内容中提取第一段纯文本
+  function getFirstParagraph(htmlContent, fallbackDesc) {
+    if (!htmlContent) return fallbackDesc; // 如果没有长文，用原来的短描述保底
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = htmlContent;
+    const firstP = tempDiv.querySelector('p');
+    if (firstP && firstP.textContent.trim().length > 0) {
+      let text = firstP.textContent.trim();
+      // 截取前 80 个字符，防止太长
+      return text.length > 80 ? text.substring(0, 80) + '...' : text;
+    }
+    return fallbackDesc;
+  }
   document.addEventListener('contextmenu', e => e.preventDefault());
   
   const nav = document.getElementById('nav'), navToggle = document.getElementById('navToggle'), dropdownMenu = document.getElementById('dropdown-menu'), navProducts = document.getElementById('nav-products');
@@ -204,7 +217,7 @@
         <div class="blog-info">
           <span class="blog-date">${blog.date}</span>
           <h3>${blog.title}</h3>
-          <p>${blog.desc.substring(0, 60)}...</p>
+          <p>${getFirstParagraph(blog.content, blog.desc)}</p>
         </div>
       `;
       blogGrid.appendChild(card);
