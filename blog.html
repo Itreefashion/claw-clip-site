@@ -4,21 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/png" href="favicon1.png">
-<link rel="apple-touch-icon" href="favicon1.png">
-<title>Blog | Daily Hairclip</title>
+<title>Our Journal | Daily Hairclip</title>
 <link rel="stylesheet" href="style.css">
 <style>
-  .page-wrap { padding-top: 150px; padding-bottom: 100px; min-height: 70vh; }
+  .page-wrap { padding-top: 150px; padding-bottom: 100px; }
+  .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 40px; }
+  .blog-card { display: flex; flex-direction: column; text-decoration: none; transition: transform 0.3s; }
+  .blog-card:hover { transform: translateY(-5px); }
+  .blog-img { width: 100%; aspect-ratio: 16/9; overflow: hidden; background: var(--warm-gray); margin-bottom: 15px; }
+  .blog-img img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
+  .blog-info h3 { font-size: 1.2rem; font-weight: 400; color: var(--ink); margin-bottom: 8px; }
+  .blog-info p { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.6; margin-bottom: 15px; }
+  .blog-date { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  @media (max-width: 860px) { .blog-grid { grid-template-columns: 1fr; gap: 30px; } }
 </style>
 </head>
 <body>
-<!-- 统一导航栏 -->
 <nav class="nav scrolled" id="nav">
   <ul class="nav-links">
     <li><a href="index.html">Home</a></li>
     <li><a href="about.html">About</a></li>
     <li>
-      <a href="index.html#collections" id="nav-products">Products</a>
+      <a href="javascript:;" id="nav-products">Products</a>
       <ul class="dropdown-content" id="dropdown-menu">
         <li><a href="category-pc.html">PC HAIR CLAW</a></li>
         <li><a href="category-acetate.html">ACETATE HAIR CLAW</a></li>
@@ -29,21 +36,44 @@
       </ul>
     </li>
     <li><a href="blog.html">Blog</a></li>
-    <!-- 核心：指向 contact.html，并且新标签打开 -->
-    <li><a href="contact.html" target="_blank">Contact</a></li>
+    <li><a href="contact.html">Contact</a></li>
   </ul>
   <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
 </nav>
+
 <div class="container page-wrap">
   <h1 class="section-title">Our Journal</h1>
-  <p style="text-align: center; color: var(--muted);">Articles and news coming soon...</p>
+  <div class="blog-grid" id="all-blog-grid"></div>
 </div>
 
 <footer>© 2025 Luquan Gewu Zhixiang E-commerce Company. All rights reserved.</footer>
+<script src="data.js"></script>
 <script>
+  // 全局防复制/右键/拖拽
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('dragstart', e => e.preventDefault());
+
   const nav = document.getElementById('nav'), navToggle = document.getElementById('navToggle'), dropdownMenu = document.getElementById('dropdown-menu'), navProducts = document.getElementById('nav-products');
   navToggle.addEventListener('click', () => nav.classList.toggle('open'));
   navProducts.addEventListener('click', (e) => { if (window.innerWidth <= 860) { e.preventDefault(); dropdownMenu.classList.toggle('active'); navProducts.classList.toggle('arrow-up'); } });
+
+  const allBlogGrid = document.getElementById('all-blog-grid');
+  if (typeof blogData !== 'undefined') {
+    blogData.forEach(blog => {
+      const card = document.createElement('a');
+      card.href = `blog-post.html?id=${blog.id}`;
+      card.className = 'blog-card';
+      card.innerHTML = `
+        <div class="blog-img"><img src="${blog.img}" alt="${blog.title}"></div>
+        <div class="blog-info">
+          <span class="blog-date">${blog.date}</span>
+          <h3>${blog.title}</h3>
+          <p>${blog.desc.substring(0, 60)}...</p>
+        </div>
+      `;
+      allBlogGrid.appendChild(card);
+    });
+  }
 </script>
 </body>
 </html>
