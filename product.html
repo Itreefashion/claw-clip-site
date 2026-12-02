@@ -4,13 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/png" href="favicon1.png">
-<link rel="apple-touch-icon" href="favicon1.png">
 <title>Product Detail | Daily Hairclip</title>
 <link rel="stylesheet" href="style.css">
 <style>
   .product-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; padding: 150px 0 100px; align-items: start; }
   .gallery { display: flex; flex-direction: column; }
-  .main-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; background: var(--warm-gray); mix-blend-mode: multiply; }
+  .main-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; background: var(--warm-gray); mix-blend-mode: multiply; cursor: zoom-in; }
   .thumbs { display: flex; gap: 10px; margin-top: 15px; overflow-x: auto; }
   .thumbs img { width: 70px; height: 93px; object-fit: cover; cursor: pointer; border: 2px solid transparent; opacity: 0.6; mix-blend-mode: multiply; }
   .thumbs img.active { border-color: var(--ink); opacity: 1; }
@@ -24,21 +23,17 @@
   .btn { display: block; width: 100%; padding: 18px; background: var(--ink); color: #fff; text-align: center; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; transition: 0.3s; border: none; cursor: pointer; }
   .btn:hover { background: var(--accent); }
 
-  .lightbox { position: fixed; inset: 0; background: rgba(10,10,10,0.98); z-index: 9999; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: 0.3s; }
-  .lightbox.active { opacity: 1; visibility: visible; }
-  .lightbox img { max-width: 90vw; max-height: 90vh; object-fit: contain; }
-  .close-btn { position: absolute; top: 30px; right: 40px; color: #fff; font-size: 2rem; cursor: pointer; }
-
   @media(max-width: 860px) { .product-wrap { grid-template-columns: 1fr; gap: 30px; } }
 </style>
 </head>
 <body>
+<!-- 内页导航栏默认带上 scrolled -->
 <nav class="nav scrolled" id="nav">
   <ul class="nav-links">
     <li><a href="index.html">Home</a></li>
     <li><a href="about.html">About</a></li>
     <li>
-      <a href="index.html#collections" id="nav-products">Products</a>
+      <a href="javascript:;" id="nav-products">Products</a>
       <ul class="dropdown-content" id="dropdown-menu">
         <li><a href="category-pc.html">PC HAIR CLAW</a></li>
         <li><a href="category-acetate.html">ACETATE HAIR CLAW</a></li>
@@ -49,28 +44,35 @@
       </ul>
     </li>
     <li><a href="blog.html">Blog</a></li>
-    <li><a href="index.html#contact">Contact</a></li>
+    <li><a href="contact.html">Contact</a></li>
   </ul>
   <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
 </nav>
 
-<div class="container product-wrap" id="product-container">
-  <!-- JS 会在这里动态渲染产品内容 -->
-</div>
+<div class="container product-wrap" id="product-container"></div>
 
+<!-- 核心修复：这里只有空 div，不要 &times; -->
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <span class="close-btn">&times;</span>
-  <img src="" id="lightboxImg">
+  <div class="close-btn" id="lightbox-close"></div> 
+  <div class="lightbox-main" onclick="event.stopPropagation()">
+    <img src="" id="lightboxImg">
+  </div>
 </div>
 
 <footer>© 2025 Luquan Gewu Zhixiang E-commerce Company. All rights reserved.</footer>
 
 <script src="data.js"></script>
 <script>
+  // 全局防复制、防右键逻辑
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('dragstart', e => e.preventDefault());
+
+  // 导航交互
   const nav = document.getElementById('nav'), navToggle = document.getElementById('navToggle'), dropdownMenu = document.getElementById('dropdown-menu'), navProducts = document.getElementById('nav-products');
   navToggle.addEventListener('click', () => nav.classList.toggle('open'));
   navProducts.addEventListener('click', (e) => { if (window.innerWidth <= 860) { e.preventDefault(); dropdownMenu.classList.toggle('active'); navProducts.classList.toggle('arrow-up'); } });
 
+  // 产品渲染
   const urlParams = new URLSearchParams(window.location.search);
   const productId = urlParams.get('id');
   const container = document.getElementById('product-container');
@@ -78,17 +80,17 @@
   let currentProduct = null;
 
   function loadProduct() {
+    if(typeof productCategories === 'undefined') return;
+    
     productCategories.forEach(cat => {
       cat.series.forEach(series => {
         const slug = series.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-        if (slug === productId) {
-          currentProduct = series;
-        }
+        if (slug === productId) currentProduct = series;
       });
     });
 
     if (!currentProduct) {
-      container.innerHTML = `<h2 style="text-align:center; width:100%;">Product not found. <a href="index.html#collections" style="border-bottom:1px solid #000;">Back to collections</a></h2>`;
+      container.innerHTML = `<h2 style="text-align:center; width:100%;">Product not found.</h2>`;
       return;
     }
 
@@ -104,23 +106,20 @@
       <div class="details">
         <h1>${currentProduct.title}</h1>
         <p class="desc">${currentProduct.desc}</p>
-        
         <div class="b2b">
           <p><span>Material:</span> <span>Premium PC/Acetate</span></p>
           <p><span>MOQ:</span> <span>500 pcs</span></p>
           <p><span>Customization:</span> <span>Logo / Color / Packaging</span></p>
-          <p><span>Lead Time:</span> <span>15-25 Days</span></p>
         </div>
-
-        <a href="mailto:ben@dailyhairclip.com?subject=Inquiry for ${currentProduct.title}" class="btn">Get a Quote / Inquire Now</a>
+        <a href="mailto:ben@dailyhairclip.com?subject=Inquiry for ${currentProduct.title}" class="btn">Get a Quote</a>
       </div>
     `;
   }
 
-  function changeImg(element, src) {
+  function changeImg(el, src) {
     document.getElementById('mainImg').src = src;
     document.querySelectorAll('#thumbs img').forEach(img => img.classList.remove('active'));
-    element.classList.add('active');
+    el.classList.add('active');
   }
 
   function openLightbox(src) {
@@ -130,6 +129,9 @@
   function closeLightbox() {
     document.getElementById('lightbox').classList.remove('active');
   }
+  
+  // 绑定关闭按钮
+  document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
 
   loadProduct();
 </script>
