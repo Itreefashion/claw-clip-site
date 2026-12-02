@@ -7,14 +7,11 @@
 <title>Premium Hair Claw Clips Manufacturer | Daily Hairclip</title>
 <link rel="stylesheet" href="style.css">
 <style>
-  html { scroll-behavior: smooth; }
-  
-  /* 尺寸完全不修改，保持原有的全屏与自适应 */
+  /* 保持 Banner 原始尺寸（电脑全屏，手机16:9） */
   .banner-slider { position: relative; width: 100%; height: 100vh; min-height: 600px; overflow: hidden; background: #dcdcdc; }
   .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; opacity: 0; transition: opacity 1.5s ease-in-out; z-index: 1; }
   .slide.active { opacity: 1; z-index: 2; }
   
-  /* 圆点样式 */
   .slider-dots { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); display: flex; gap: 15px; z-index: 10; }
   .dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.4); cursor: pointer; transition: all 0.3s ease; box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
   .dot:hover { background: rgba(255, 255, 255, 0.8); }
@@ -25,14 +22,14 @@
   
   .home-collections { padding: 80px 0; background: var(--bg-alt); scroll-margin-top: 80px; }
   .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 40px; }
-  .cat-card { background: var(--warm-gray); text-align: center; padding-bottom: 20px; transition: transform 0.3s; display: flex; flex-direction: column; text-decoration: none; }
+  .cat-card { background: var(--warm-gray); text-align: center; padding-bottom: 20px; transition: transform 0.3s; display: flex; flex-direction: column; }
   .cat-card:hover { transform: translateY(-5px); }
   .cat-card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; mix-blend-mode: multiply; margin-bottom: 20px; }
   .cat-card h3 { font-size: 1.2rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink); }
   
   .home-blog { padding: 100px 0; background: var(--bg); }
   .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 40px; }
-  .blog-card { display: flex; flex-direction: column; text-decoration: none; transition: transform 0.3s; }
+  .blog-card { display: flex; flex-direction: column; transition: transform 0.3s; }
   .blog-card:hover { transform: translateY(-5px); }
   .blog-img { width: 100%; aspect-ratio: 16/9; overflow: hidden; background: var(--warm-gray); margin-bottom: 15px; }
   .blog-img img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
@@ -50,12 +47,14 @@
 </head>
 <body>
 
-<nav class="nav scrolled" id="nav">
+<!-- 注意：首页 nav 没有 scrolled 类，保持透明 -->
+<nav class="nav" id="nav">
   <ul class="nav-links">
     <li><a href="index.html">Home</a></li>
     <li><a href="about.html">About</a></li>
     <li>
-      <a href="#collections" id="nav-products">Products</a>
+      <!-- 核心修改：Products 不跳转 -->
+      <a href="javascript:;" id="nav-products">Products</a>
       <ul class="dropdown-content" id="dropdown-menu">
         <li><a href="category-pc.html">PC HAIR CLAW</a></li>
         <li><a href="category-acetate.html">ACETATE HAIR CLAW</a></li>
@@ -66,16 +65,16 @@
       </ul>
     </li>
     <li><a href="blog.html">Blog</a></li>
+    <!-- 核心修改：Contact 当页跳转 contact.html -->
     <li><a href="contact.html">Contact</a></li>
   </ul>
   <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
 </nav>
 
-<!-- 纯展示的 Banner 轮播区 -->
 <header class="banner-slider">
-  <div class="slide active" id="slide-0" style="background-image: url('banner7.jpg');"></div>
-  <div class="slide" id="slide-1" style="background-image: url('banner8.jpg');"></div>
-  <div class="slide" id="slide-2" style="background-image: url('banner9.jpg');"></div>
+  <div class="slide active" style="background-image: url('banner7.jpg');"></div>
+  <div class="slide" style="background-image: url('banner8.jpg');"></div>
+  <div class="slide" style="background-image: url('banner9.jpg');"></div>
   
   <div class="slider-dots">
     <div class="dot active" data-index="0"></div>
@@ -99,7 +98,7 @@
       <a href="category-acetate.html" class="cat-card"><img src="cherry-acetate-hair-claw-clip-2.jpg"><h3>Acetate Hair Claw</h3></a>
       <a href="category-tpee.html" class="cat-card"><img src="triangle-shape-hair-claw-1.jpg"><h3>TPEE Hair Claw</h3></a>
       <a href="category-creative.html" class="cat-card"><img src="leopard-print-retro-hair-claw-1.jpg"><h3>Creative Hair Claw</h3></a>
-      <a href="category-charming.html" class="cat-card"><img src="gold-electroplating-chic-crystal-butterfly-hair-clip-1.jpg"><h3>Charming Hair Clip</h3></a>
+      <a href="category-charming.html" class="cat-card"><img src="czech-stone-swan-shaped-side-hair-clip-1.jpg"><h3>Charming Hair Clip</h3></a>
       <a href="category-others.html" class="cat-card"><img src="pearlescent-acetate-fruit-shape-cute-air-cushion-brush-1.jpg"><h3>Others</h3></a>
     </div>
   </div>
@@ -107,7 +106,6 @@
 
 <section class="home-blog">
   <div class="container">
-    <span class="section-label">Read Our Latest</span>
     <h2 class="section-title">From The Journal</h2>
     <div class="blog-grid" id="home-blog-grid"></div>
     <div style="text-align: center; margin-top: 50px;">
@@ -120,49 +118,41 @@
 
 <script src="data.js"></script>
 <script>
+  // 全局防复制、防右键逻辑
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('dragstart', e => e.preventDefault());
+  ['copy', 'cut', 'paste'].forEach(type => { document.addEventListener(type, e => e.preventDefault()); });
+
   // 导航栏交互
   const nav = document.getElementById('nav'), navToggle = document.getElementById('navToggle'), dropdownMenu = document.getElementById('dropdown-menu'), navProducts = document.getElementById('nav-products');
   navToggle.addEventListener('click', () => nav.classList.toggle('open'));
-  navProducts.addEventListener('click', (e) => { if (window.innerWidth <= 860) { e.preventDefault(); dropdownMenu.classList.toggle('active'); navProducts.classList.toggle('arrow-up'); } });
-
-  // ================= 纯轮播逻辑 =================
-  const slides = document.querySelectorAll('.slide'), dots = document.querySelectorAll('.dot');
-  let currentSlide = 0;
-  let slideInterval;
-
-  function showSlide(index) {
-    slides.forEach(s => s.classList.remove('active'));
-    dots.forEach(d => d.classList.remove('active'));
-    slides[index].classList.add('active');
-    dots[index].classList.add('active');
-  }
-
-  function nextSlide() {
-    currentSlide = (currentSlide + 1) % slides.length;
-    showSlide(currentSlide);
-  }
-
-  function startSlideShow() { 
-    slideInterval = setInterval(nextSlide, 5000); 
-  }
-
-  // 点击圆点切换
-  dots.forEach((dot, index) => {
-    dot.addEventListener('click', () => {
-      currentSlide = index;
-      showSlide(currentSlide);
-      clearInterval(slideInterval);
-      startSlideShow(); // 切换后重新计时
-    });
+  navProducts.addEventListener('click', (e) => { 
+    if (window.innerWidth <= 860) { 
+      e.preventDefault(); 
+      dropdownMenu.classList.toggle('active'); 
+      navProducts.classList.toggle('arrow-up'); 
+    } 
   });
 
-  startSlideShow();
+  // 首页滚动变色逻辑
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 80){ nav.classList.add('scrolled'); } 
+    else { nav.classList.remove('scrolled'); }
+  });
 
-  // ================= 渲染最新博客 =================
+  // Banner 轮播逻辑
+  const slides = document.querySelectorAll('.slide'), dots = document.querySelectorAll('.dot');
+  let currentSlide = 0;
+  setInterval(() => {
+    slides[currentSlide].classList.remove('active'); dots[currentSlide].classList.remove('active');
+    currentSlide = (currentSlide + 1) % slides.length;
+    slides[currentSlide].classList.add('active'); dots[currentSlide].classList.add('active');
+  }, 5000);
+
+  // 渲染最新博客
   const blogGrid = document.getElementById('home-blog-grid');
-  function renderLatestBlogs() {
-    const latestBlogs = blogData.slice(0, 6);
-    latestBlogs.forEach(blog => {
+  if (typeof blogData !== 'undefined') {
+    blogData.slice(0, 6).forEach(blog => {
       const card = document.createElement('a');
       card.href = `blog-post.html?id=${blog.id}`;
       card.className = 'blog-card';
@@ -177,7 +167,6 @@
       blogGrid.appendChild(card);
     });
   }
-  renderLatestBlogs();
 </script>
 </body>
 </html>
