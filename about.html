@@ -4,27 +4,29 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/png" href="favicon1.png">
-<link rel="apple-touch-icon" href="favicon1.png">
 <title>About Us | Daily Hairclip</title>
 <link rel="stylesheet" href="style.css">
 <style>
-  .page-wrap { padding-top: 150px; }
+  .page-wrap { padding-top: 150px; padding-bottom: 100px; }
   .about-header { text-align: center; margin-bottom: 50px; }
   .about-header h1 { font-size: 2.5rem; font-weight: 400; }
   .about-content { max-width: 800px; margin: 0 auto 80px; font-size: 1.05rem; color: var(--ink-soft); line-height: 1.9; text-align: justify; }
   .about-content .signature { text-align: right; font-style: italic; color: var(--ink); font-size: 1.2rem; margin-top: 20px; }
   .founder-section { padding: 80px 0; background: var(--bg-alt); }
+  .founder-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: center; }
+  .founder-image img { width: 100%; aspect-ratio: 6 / 9; object-fit: cover; background: var(--warm-gray); mix-blend-mode: multiply; }
+  .founder-text .lead { font-size: 1.6rem; color: var(--ink); line-height: 1.5; margin-bottom: 24px; }
+  .founder-text p { color: var(--ink-soft); font-size: 1rem; line-height: 1.9; margin-bottom: 20px; text-align: justify; }
+  @media(max-width: 860px) { .founder-grid { grid-template-columns: 1fr; gap: 40px; } }
 </style>
 </head>
 <body>
-<!-- 完整导航栏 -->
-<!-- 统一导航栏 -->
 <nav class="nav scrolled" id="nav">
   <ul class="nav-links">
     <li><a href="index.html">Home</a></li>
     <li><a href="about.html">About</a></li>
     <li>
-      <a href="index.html#collections" id="nav-products">Products</a>
+      <a href="javascript:;" id="nav-products">Products</a>
       <ul class="dropdown-content" id="dropdown-menu">
         <li><a href="category-pc.html">PC HAIR CLAW</a></li>
         <li><a href="category-acetate.html">ACETATE HAIR CLAW</a></li>
@@ -35,8 +37,7 @@
       </ul>
     </li>
     <li><a href="blog.html">Blog</a></li>
-    <!-- 核心：指向 contact.html，并且新标签打开 -->
-    <li><a href="contact.html" target="_blank">Contact</a></li>
+    <li><a href="contact.html">Contact</a></li>
   </ul>
   <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
 </nav>
@@ -70,6 +71,10 @@
 
 <footer>© 2025 Luquan Gewu Zhixiang E-commerce Company. All rights reserved.</footer>
 <script>
+  // 全局防复制/右键/拖拽
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('dragstart', e => e.preventDefault());
+  
   const nav = document.getElementById('nav'), navToggle = document.getElementById('navToggle'), dropdownMenu = document.getElementById('dropdown-menu'), navProducts = document.getElementById('nav-products');
   navToggle.addEventListener('click', () => nav.classList.toggle('open'));
   navProducts.addEventListener('click', (e) => { if (window.innerWidth <= 860) { e.preventDefault(); dropdownMenu.classList.toggle('active'); navProducts.classList.toggle('arrow-up'); } });
