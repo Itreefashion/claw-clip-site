@@ -601,3 +601,48 @@ const productCategories = [
     ]
   }
 ];
+// ================= 博客数据配置区 =================
+const blogData = [
+  {
+    id: "how-to-choose-hair-claw",
+    title: "How to Choose the Perfect Hair Claw for Your Hair Type",
+    date: "December 15, 2026",
+    img: "rectangle-elegant-hair-claw-1.jpg",
+    desc: "Whether you have thick, curly hair or fine, straight strands, finding the right claw clip is essential. Discover our expert guide on selecting the best premium hair accessories..."
+  },
+  {
+    id: "acetate-vs-pc",
+    title: "Acetate vs. PC: Which Material is Better for Hair Claws?",
+    date: "December 10, 2026",
+    img: "cherry-acetate-hair-claw-clip-1.jpg",
+    desc: "We break down the differences between premium polycarbonate (PC) and natural cellulose acetate. Learn about durability, finish, and eco-friendliness..."
+  },
+  {
+    id: "how-to-style-hair-claw",
+    title: "5 Elegant Ways to Style Your Hair with Claw Clips",
+    date: "December 05, 2026",
+    img: "bow-shaped-hair-claw-clip-1.jpg",
+    desc: "From classic French twists to casual half-up styles, explore five chic ways to incorporate our premium claw clips into your everyday look..."
+  },
+  {
+    id: "care-for-hair-clips",
+    title: "How to Care for and Clean Your Hair Accessories",
+    date: "November 28, 2026",
+    img: "triangle-shape-hair-claw-1.jpg",
+    desc: "Keep your hair clips looking brand new. Read our top tips on cleaning, storing, and maintaining the shine of your favorite accessories..."
+  },
+  {
+    id: "trend-report-2027",
+    title: "2027 Hair Accessory Trend Report",
+    date: "November 20, 2026",
+    img: "leopard-print-retro-hair-claw-1.jpg",
+    desc: "Wondering what will be trending next year? We dive into the upcoming styles, colors, and materials for hair accessories..."
+  },
+  {
+    id: "b2b-wholesale-guide",
+    title: "The Ultimate Guide to Wholesale Hair Accessories",
+    date: "November 15, 2026",
+    img: "cherry-acetate-hair-claw-clip-2.jpg",
+    desc: "Everything you need to know about sourcing, MOQs, and customizing hair clips for your brand or boutique..."
+  }
+];
