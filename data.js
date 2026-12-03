@@ -44,6 +44,17 @@ const productCategories = [
         ]
       },
       {
+        title: "Premium PC Hair Claw Clip, Strong Grip Non-Slip Jaw Clip for Thick & Thin Hair, Elegant Marble Pattern Large Hair Clamp with Durable Spring",
+        desc: "Elevate your everyday hairstyle with our premium PC hair claw clips. Crafted from high-quality polycarbonate (PC), they offer exceptional durability while remaining lightweight. Featuring a reinforced metal spring and an ergonomic interlocking jaw, these clips deliver a powerful, non-slip grip that securely holds both thick and thin hair all day without slipping. The elegant translucent marble pattern adds a sophisticated touch to any look. Perfect for daily wear, work, or workouts. Available in beautiful shades of pink, amber, white, and smoke grey.",
+        images: [
+          { url: "premium-pc-hair-claw-clip-strong-grip-non-slip-jaw-clip-for-thick-and-thin-hair-2.jpg", colorName: "1" },
+          { url: "premium-pc-hair-claw-clip-strong-grip-non-slip-jaw-clip-for-thick-and-thin-hair-1.jpg", colorName: "2" },
+          { url: "premium-pc-hair-claw-clip-strong-grip-non-slip-jaw-clip-for-thick-and-thin-hair-4.jpg", colorName: "2" },
+          { url: "premium-pc-hair-claw-clip-strong-grip-non-slip-jaw-clip-for-thick-and-thin-hair-5.jpg", colorName: "2" },
+          { url: "premium-pc-hair-claw-clip-strong-grip-non-slip-jaw-clip-for-thick-and-thin-hair-3.jpg", colorName: "12" }
+        ]
+      },
+      {
         title: "Oversize Strong Hold Claw Clips",
         desc: "Minimalist Oversize Strong Hold Claw Clips for Thick Hair",
         images: [
