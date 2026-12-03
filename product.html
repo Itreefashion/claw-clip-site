@@ -95,11 +95,11 @@
     }
 
     container.innerHTML = `
-      <div class="gallery">
-        <img src="${currentProduct.images[0].url}" class="main-img" id="mainImg" onclick="openLightbox(this.src)">
+            <div class="gallery">
+        <img src="${currentProduct.images[0].url}" alt="${currentProduct.title} - Premium Hair Claw" class="main-img" id="mainImg" onclick="openLightbox(this.src)">
         <div class="thumbs" id="thumbs">
           ${currentProduct.images.map((img, i) => `
-            <img src="${img.url}" class="${i === 0 ? 'active' : ''}" onclick="changeImg(this, '${img.url}')">
+          <img src="${img.url}" alt="${currentProduct.title} - Thumbnail ${i+1}" class="${i === 0 ? 'active' : ''}" onclick="changeImg(this, '${img.url}')">
           `).join('')}
         </div>
       </div>
