@@ -414,6 +414,17 @@ const productCategories = [
         ]
       },
       {
+        title: "Trendy Cowboy Hat Hair Claw Clips for Women, Fashionable PVC Jaw Clip with Cute Prints (Leopard, Heart, Sunflower), Strong Hold Hair Accessories",
+        desc: "Make a bold fashion statement with our trendy cowboy hat-shaped hair claw clips. Crafted from premium PVC sheets, these unique jaw clips feature eye-catching, vibrant prints—including playful hearts, retro leopard spots, and cheerful sunflowers. Designed for fashionistas who love to stand out, they perfectly blend western charm with modern pop art. The durable construction and interlocking teeth provide a secure, non-slip grip for all hair types. Elevate your everyday look with these fun, must-have hair accessories.",
+        images: [
+          { url: "trendy-cowboy-hat-hair-claw-clips-for-women-fashionable-pvc-jaw-clip-2.jpg", colorName: "Matte Sand" },
+          { url: "trendy-cowboy-hat-hair-claw-clips-for-women-fashionable-pvc-jaw-clip-3.jpg", colorName: "Matte Sand" },
+          { url: "trendy-cowboy-hat-hair-claw-clips-for-women-fashionable-pvc-jaw-clip-1.jpg", colorName: "Matte Sand" },
+          { url: "trendy-cowboy-hat-hair-claw-clips-for-women-fashionable-pvc-jaw-clip-4.jpg", colorName: "Matte Sand" },
+          { url: "trendy-cowboy-hat-hair-claw-clips-for-women-fashionable-pvc-jaw-clip-5.jpg", colorName: "Matte Sand" }
+        ]
+      },
+      {
         title: "Book Shaped Hair Claw",
         desc: "Creative Color Book Shaped Hair Claw Clip",
         images: [
