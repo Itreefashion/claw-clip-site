@@ -52,34 +52,38 @@
   navToggle.addEventListener('click', () => nav.classList.toggle('open'));
   navProducts.addEventListener('click', (e) => { if (window.innerWidth <= 860) { e.preventDefault(); dropdownMenu.classList.toggle('active'); navProducts.classList.toggle('arrow-up'); } });
 
+  // 👇 核心修复：提前获取 id，并在 DOM 加载完的第一时间修改标题 👇
   const urlParams = new URLSearchParams(window.location.search);
   const postId = urlParams.get('id');
-  const container = document.getElementById('post-container');
 
-    if (typeof blogData !== 'undefined') {
+  // 这个函数会在页面结构刚准备好的瞬间执行（比渲染正文更快）
+  document.addEventListener("DOMContentLoaded", () => {
+    if (typeof blogData !== 'undefined' && postId) {
+      const earlyPost = blogData.find(b => b.id === postId);
+      if (earlyPost) {
+        // 极速修改标题
+        document.title = `${earlyPost.title} | Daily Hairclip`;
+        
+        // 极速修改描述
+        let metaDesc = document.querySelector('meta[name="description"]');
+        if (!metaDesc) {
+          metaDesc = document.createElement('meta');
+          metaDesc.name = "description";
+          document.head.appendChild(metaDesc);
+        }
+        metaDesc.setAttribute("content", earlyPost.desc);
+      }
+    }
+  });
+  // 👆 修复结束 👆
+
+  // 然后才是正常的渲染逻辑
+  const container = document.getElementById('post-container');
+  if (typeof blogData !== 'undefined') {
     const post = blogData.find(b => b.id === postId);
-    
     if (!post) {
       container.innerHTML = `<h2 style="text-align:center;">Article not found. <a href="blog.html" style="border-bottom:1px solid #000;">Back to blog</a></h2>`;
     } else {
-      // ==========================================
-      // 核心 SEO 优化：动态注入当前文章的 Title 和 Description
-      // ==========================================
-      document.title = `${post.title} | Daily Hairclip Blog`;
-      
-      // 创建或更新 meta description
-      let metaDesc = document.querySelector('meta[name="description"]');
-      if (!metaDesc) {
-        metaDesc = document.createElement('meta');
-        metaDesc.name = "description";
-        document.head.appendChild(metaDesc);
-      }
-      // 自动截取文章正文前 150 个字符作为描述
-      let plainText = post.desc; 
-      metaDesc.setAttribute("content", plainText);
-      // ==========================================
-
-      // 下面是你原本的渲染代码（保持不变）
       container.innerHTML = `
         <div class="post-header">
           <span class="date">${post.date}</span>
