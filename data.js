@@ -629,7 +629,7 @@ const blogData = [
     id: "quiet-luxury-hair-claws",
     title: "The Quiet Luxury Trend: Why Hair Claws are the Must-Have Accessory",
     date: "December 4, 2026",
-    img: "quiet-luxury-hair-accessories.jpg", // 这里换成你生成/上传的图片名字
+    img: "quiet-luxury-hair-accessories-blog-cover.jpg", // 这里换成你生成/上传的图片名字
     desc: "Discover why elegant hair claw clips are the ultimate quiet luxury hair accessory. Learn how to elevate your everyday look with minimalist designs.",
     content: `
       <p>In the world of fashion, trends come and go, but true style is timeless. Recently, the "quiet luxury" movement has taken over the runways and social media. Characterized by minimalism, high-quality materials, and a lack of loud logos, this trend is all about understated elegance. Among the most prominent <strong>quiet luxury hair accessories</strong> leading this movement is the classic hair claw clip.</p>
