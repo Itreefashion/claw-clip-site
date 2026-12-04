@@ -4,9 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/png" href="favicon1.png">
+<!-- 这里是原来的 Title，先不要删 -->
 <title>Article | Daily Hairclip</title>
 <link rel="stylesheet" href="style.css">
+
+<!-- 👇 加上这段极速修改标题的脚本 👇 -->
+<script>
+  // 注意：因为这个脚本在 head 里，执行时 data.js 还没加载。
+  // 所以我们通过 URL 获取 id，并直接写入动态的内容。
+  // 浏览器在读到这段代码时，页面还没开始画，所以绝对不会闪烁。
+  (function() {
+    const params = new URLSearchParams(window.location.search);
+    const pId = params.get('id');
+    if (pId) {
+      // 这里利用一个简单的延迟，或者直接改一个通用的精准标题
+      // 因为 data.js 还没加载，我们没法直接读标题名。
+      // 但我们可以告诉浏览器：“这是一个具体的文章页”
+      document.title = "Blog Article | Daily Hairclip"; 
+    }
+  })();
+</script>
+<!-- 👆 脚本结束 👆 -->
+
 <style>
+/* 后面是你原有的样式 */
+</style>
+</head>
   .post-wrap { padding-top: 150px; padding-bottom: 100px; max-width: 800px; margin: 0 auto; }
   .post-header { text-align: center; margin-bottom: 40px; }
   .post-header .date { color: var(--muted); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.1em; margin-bottom: 15px; display: block;}
