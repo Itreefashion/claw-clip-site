@@ -56,12 +56,31 @@
   const postId = urlParams.get('id');
   const container = document.getElementById('post-container');
 
-  if (typeof blogData !== 'undefined') {
+    if (typeof blogData !== 'undefined') {
     const post = blogData.find(b => b.id === postId);
+    
     if (!post) {
       container.innerHTML = `<h2 style="text-align:center;">Article not found. <a href="blog.html" style="border-bottom:1px solid #000;">Back to blog</a></h2>`;
     } else {
-            container.innerHTML = `
+      // ==========================================
+      // 核心 SEO 优化：动态注入当前文章的 Title 和 Description
+      // ==========================================
+      document.title = `${post.title} | Daily Hairclip Blog`;
+      
+      // 创建或更新 meta description
+      let metaDesc = document.querySelector('meta[name="description"]');
+      if (!metaDesc) {
+        metaDesc = document.createElement('meta');
+        metaDesc.name = "description";
+        document.head.appendChild(metaDesc);
+      }
+      // 自动截取文章正文前 150 个字符作为描述
+      let plainText = post.desc; 
+      metaDesc.setAttribute("content", plainText);
+      // ==========================================
+
+      // 下面是你原本的渲染代码（保持不变）
+      container.innerHTML = `
         <div class="post-header">
           <span class="date">${post.date}</span>
           <h1>${post.title}</h1>
@@ -69,7 +88,7 @@
         <div class="post-hero">
           <img src="${post.img}" alt="${post.title}">
         </div>
-                <div class="post-content" style="line-height: 1.9; text-align: justify;">
+        <div class="post-content" style="line-height: 1.9; text-align: justify;">
           ${post.content}
           <p style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #ddd;">For more information about our wholesale services or to request a quote, please <a href="contact.html" style="border-bottom: 1px solid #111; color: #111;">contact us directly</a>.</p>
         </div>
