@@ -263,6 +263,17 @@ const productCategories = [
           { url: "double-c-crossed-acetate-pearl-hair-clip-3.jpg", colorName: "Amber Tortoise" },
           { url: "double-c-crossed-acetate-pearl-hair-clip-4.jpg", colorName: "Amber Tortoise" }
         ]
+      },
+      {
+        title: "Classic Acetate Tortoiseshell Hair Clip - Durable Jaw Clip, Elegant Hair Accessories 5 Colors",
+        desc: "Elevate your everyday look with our premium cellulose acetate hair claw clips. Crafted from high-quality acetate, these clips feature a stunning glossy finish and unique marbled patterns, ranging from classic tortoiseshell to elegant pearl and ivory tones. The strong interlocking teeth and durable spring provide a secure, non-slip grip that holds thick or thin hair firmly in place without pulling. Lightweight yet built to last, these versatile claw clips are the perfect blend of timeless style and reliable function for daily wear or special occasions.",
+        images: [
+          { url: "classic-acetate-tortoiseshell-hair -clip-durable-jaw-clip-elegant-hair-accessories-5-colors-3.jpg", colorName: "Amber Tortoise" },
+          { url: "classic-acetate-tortoiseshell-hair -clip-durable-jaw-clip-elegant-hair-accessories-5-colors-1.jpg", colorName: "Amber Tortoise" },
+          { url: "classic-acetate-tortoiseshell-hair -clip-durable-jaw-clip-elegant-hair-accessories-5-colors-2.jpg", colorName: "Amber Tortoise" },
+          { url: "classic-acetate-tortoiseshell-hair -clip-durable-jaw-clip-elegant-hair-accessories-5-colors-4.jpg", colorName: "Amber Tortoise" },
+          { url: "classic-acetate-tortoiseshell-hair -clip-durable-jaw-clip-elegant-hair-accessories-5-colors-5.jpg", colorName: "Amber Tortoise" }
+        ]
       }
     ]
   },
