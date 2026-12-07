@@ -4,9 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/png" href="favicon1.png">
-<title>Premium Hair Accessories Collection | Custom & Wholesale | Daily Hairclip</title>
-<meta name="description" content="Explore our premium collection of acetate and PC hair claws. We offer customized colors, logos, and packaging for global wholesale partners. Inquire now.">
-<meta name="keywords" content="custom logo hair clips, OEM hair accessories, private label hair claw clips, wholesale elegant hair clips">
+<title>Product Detail | Daily Hairclip</title>
+<meta name="description" content="Explore our premium hair claw clips. Custom OEM/ODM services available.">
 <link rel="stylesheet" href="style.css">
 <style>
   .product-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; padding: 150px 0 100px; align-items: start; }
@@ -25,11 +24,15 @@
   .btn { display: block; width: 100%; padding: 18px; background: var(--ink); color: #fff; text-align: center; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; transition: 0.3s; border: none; cursor: pointer; }
   .btn:hover { background: var(--accent); }
 
+  .lightbox { position: fixed; inset: 0; background: rgba(10,10,10,0.98); z-index: 9999; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: 0.3s; }
+  .lightbox.active { opacity: 1; visibility: visible; }
+  .lightbox img { max-width: 90vw; max-height: 90vh; object-fit: contain; }
+  .close-btn { position: absolute; top: 30px; right: 40px; color: #fff; font-size: 2rem; cursor: pointer; }
+
   @media(max-width: 860px) { .product-wrap { grid-template-columns: 1fr; gap: 30px; } }
 </style>
 </head>
 <body>
-<!-- 内页导航栏默认带上 scrolled -->
 <nav class="nav scrolled" id="nav">
   <ul class="nav-links">
     <li><a href="index.html">Home</a></li>
@@ -51,30 +54,27 @@
   <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
 </nav>
 
-<div class="container product-wrap" id="product-container"></div>
+<div class="container product-wrap" id="product-container">
+  <!-- JS 会在这里动态渲染产品内容 -->
+</div>
 
-<!-- 核心修复：这里只有空 div，不要 &times; -->
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <div class="close-btn" id="lightbox-close"></div> 
-  <div class="lightbox-main" onclick="event.stopPropagation()">
-    <img src="" id="lightboxImg">
-  </div>
+  <span class="close-btn">&times;</span>
+  <img src="" id="lightboxImg">
 </div>
 
 <footer>© 2025 Luquan Gewu Zhixiang E-commerce Company. All rights reserved.</footer>
 
 <script src="data.js"></script>
 <script>
-  // 全局防复制、防右键逻辑
+  // 全局防复制/右键
   document.addEventListener('contextmenu', e => e.preventDefault());
   document.addEventListener('dragstart', e => e.preventDefault());
 
-  // 导航交互
   const nav = document.getElementById('nav'), navToggle = document.getElementById('navToggle'), dropdownMenu = document.getElementById('dropdown-menu'), navProducts = document.getElementById('nav-products');
   navToggle.addEventListener('click', () => nav.classList.toggle('open'));
   navProducts.addEventListener('click', (e) => { if (window.innerWidth <= 860) { e.preventDefault(); dropdownMenu.classList.toggle('active'); navProducts.classList.toggle('arrow-up'); } });
 
-  // 产品渲染
   const urlParams = new URLSearchParams(window.location.search);
   const productId = urlParams.get('id');
   const container = document.getElementById('product-container');
@@ -84,6 +84,7 @@
   function loadProduct() {
     if(typeof productCategories === 'undefined') return;
     
+    // 在所有分类中寻找匹配当前 URL ID 的产品
     productCategories.forEach(cat => {
       cat.series.forEach(series => {
         const slug = series.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -92,28 +93,43 @@
     });
 
     if (!currentProduct) {
-      container.innerHTML = `<h2 style="text-align:center; width:100%;">Product not found.</h2>`;
+      container.innerHTML = `<h2 style="text-align:center; width:100%;">Product not found. <a href="index.html" style="border-bottom:1px solid #000;">Back to Home</a></h2>`;
       return;
     }
 
+    // ==========================================
+    // 核心 SEO 优化：动态修改产品页的 Title 和 Description
+    // ==========================================
+    document.title = `${currentProduct.title} | Custom Manufacturer | Daily Hairclip`;
+    
+    let metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute("content", `${currentProduct.desc} Wholesale and custom OEM services available.`);
+    }
+    // ==========================================
+
+    // 渲染页面内容
     container.innerHTML = `
-            <div class="gallery">
+      <div class="gallery">
         <img src="${currentProduct.images[0].url}" alt="${currentProduct.title} - Premium Hair Claw" class="main-img" id="mainImg" onclick="openLightbox(this.src)">
         <div class="thumbs" id="thumbs">
           ${currentProduct.images.map((img, i) => `
-          <img src="${img.url}" alt="${currentProduct.title} - Thumbnail ${i+1}" class="${i === 0 ? 'active' : ''}" onclick="changeImg(this, '${img.url}')">
+            <img src="${img.url}" alt="${currentProduct.title} - Thumbnail ${i+1}" class="${i === 0 ? 'active' : ''}" onclick="changeImg(this, '${img.url}')">
           `).join('')}
         </div>
       </div>
       <div class="details">
         <h1>${currentProduct.title}</h1>
         <p class="desc">${currentProduct.desc}</p>
+        
         <div class="b2b">
-          <p><span>Material:</span> <span>PC/TPEE/Acetate/Acrylic/PVC and others</span></p>
-          <p><span>MOQ:</span> <span>12 pcs each style for spot products</span></p>
-          <p><span>Customization:</span> <span>Logo / Color / Packaging etc.</span></p>
+          <p><span>Material:</span> <span>Premium PC/Acetate</span></p>
+          <p><span>MOQ:</span> <span>500 pcs</span></p>
+          <p><span>Customization:</span> <span>Logo / Color / Packaging</span></p>
+          <p><span>Lead Time:</span> <span>15-25 Days</span></p>
         </div>
-        <a href="mailto:ben@dailyhairclip.com?subject=Inquiry for ${currentProduct.title}" class="btn">Get a Quote</a>
+
+        <a href="mailto:ben@dailyhairclip.com?subject=Inquiry for ${currentProduct.title}" class="btn">Get a Quote / Inquire Now</a>
       </div>
     `;
   }
@@ -131,10 +147,8 @@
   function closeLightbox() {
     document.getElementById('lightbox').classList.remove('active');
   }
-  
-  // 绑定关闭按钮
-  document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
 
+  // 启动
   loadProduct();
 </script>
 </body>
