@@ -26,6 +26,17 @@ const productCategories = [
         ]
       },
       {
+        title: "Elegant PC Hair Claw with Gold Trim - Durable Jaw Clip for Updos, Stylish Hair Accessories",
+        desc: "Elevate your everyday hairstyle with our elegant PC hair claw clips. Crafted from durable, high-quality polycarbonate (PC), these clips feature a stunning glossy finish and a chic gold-tone metal accent at the top for a touch of sophistication. The strong interlocking teeth and premium spring deliver a secure, non-slip grip that holds all hair types firmly in place without pulling. Whether you're creating a quick updo or taming thick hair, these versatile clips are the perfect blend of style and function. Available in classic black, rich tortoiseshell, and elegant brown tones.",
+        images: [
+          { url: "elegant-pc-hair-claw-with-gold-trim-durable-jaw-clip-for-updos-stylish-hair-accessories-4.jpg", colorName: "1" },
+          { url: "elegant-pc-hair-claw-with-gold-trim-durable-jaw-clip-for-updos-stylish-hair-accessories-1.jpg", colorName: "2" },
+          { url: "elegant-pc-hair-claw-with-gold-trim-durable-jaw-clip-for-updos-stylish-hair-accessories-2.jpg", colorName: "2" },
+          { url: "elegant-pc-hair-claw-with-gold-trim-durable-jaw-clip-for-updos-stylish-hair-accessories-3.jpg", colorName: "2" },
+          { url: "elegant-pc-hair-claw-with-gold-trim-durable-jaw-clip-for-updos-stylish-hair-accessories-5.jpg", colorName: "12" }
+        ]
+      },
+      {
         title: "Rectangle Elegant Hair Claw",
         desc: "High glossy and matte surface for a refined look.",
         images: [
