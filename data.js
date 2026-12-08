@@ -274,6 +274,16 @@ const productCategories = [
           { url: "classic-acetate-tortoiseshell-hair -clip-durable-jaw-clip-elegant-hair-accessories-5-colors-4.jpg", colorName: "Amber Tortoise" },
           { url: "classic-acetate-tortoiseshell-hair -clip-durable-jaw-clip-elegant-hair-accessories-5-colors-5.jpg", colorName: "Amber Tortoise" }
         ]
+      },
+      {
+        title: "Artistic Celestial Face Hair Clamp - Premium Acetate Hair Claw with Rhinestone Details, Boho Hair Accessory",
+        desc: "Express your unique style with our creative celestial hair claw clips. Crafted from premium cellulose acetate, these artistic clips feature whimsical sun and moon faces adorned with sparkling rhinestones, stars, and planets. The unique hand-painted style and rich, marbled finishes give them a bold, bohemian charm. Durable yet lightweight, they provide a secure, non-slip grip for all hair types, keeping your style effortlessly in place. Perfect for adding a touch of cosmic magic to your everyday look.",
+        images: [
+          { url: "artistic-celestial-face-hair-clip-premium-acetate-hair-claw-with-rhinestone-details-boho-hair-accessory-1.jpg", colorName: "Amber Tortoise" },
+          { url: "artistic-celestial-face-hair-clip-premium-acetate-hair-claw-with-rhinestone-details-boho-hair-accessory-2.jpg", colorName: "Amber Tortoise" },
+          { url: "artistic-celestial-face-hair-clip-premium-acetate-hair-claw-with-rhinestone-details-boho-hair-accessory-3.jpg", colorName: "Amber Tortoise" },
+          { url: "artistic-celestial-face-hair-clip-premium-acetate-hair-claw-with-rhinestone-details-boho-hair-accessory-4.jpg", colorName: "Amber Tortoise" }
+        ]
       }
     ]
   },
@@ -487,6 +497,14 @@ const productCategories = [
           { url: "creative-leopard-print-cartoon-pencil-shape-hair-claw-clip-4.jpg", colorName: "Matte Sand" },
           { url: "creative-leopard-print-cartoon-pencil-shape-hair-claw-clip-6.jpg", colorName: "Matte Sand" },
           { url: "creative-leopard-print-cartoon-pencil-shape-hair-claw-clip-5.jpg", colorName: "Matte Sand" }
+        ]
+      },
+      {
+        title: "Trendy Leopard Print Cat Hair Clamp - Premium PVC Sheet Hair Claw with Crystal Details, Fun Statement Hair Accessory",
+        desc: "Add a playful, wild touch to your hairstyle with our creative cat-shaped PVC hair claw clips. Crafted from premium PVC sheet, these unique clips feature a bold leopard print in two vibrant colorways—classic brown and striking pink. Delicately embellished with sparkling rhinestones on the ears and body, they add just the right amount of glamour. Durable yet lightweight, the interlocking teeth and strong spring ensure a secure, non-slip grip for all hair types. A fun statement accessory perfect for daily wear or parties.",
+        images: [
+          { url: "trendy-leopard-print-cat-hair-clip-premium-pvc-hair-claw with-crystal-details-fun-statement-hair-accessories-2.jpg", colorName: "Matte Sand" },
+          { url: "trendy-leopard-print-cat-hair-clip-premium-pvc-hair-claw with-crystal-details-fun-statement-hair-accessories-1.jpg", colorName: "Matte Sand" }
         ]
       },
       {
