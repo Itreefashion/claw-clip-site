@@ -519,6 +519,22 @@ const productCategories = [
           { url: "cute-animal-shaped-cat-hair-claw-clip-6.jpg", colorName: "Matte Sand" }
         ]
       },
+      {
+        title: "Cute Pumpkin Bow Hair Clip - Premium PVC Sheet Hair Claw, Leopard & Heart Print Hair Accessory",
+        desc: "Add a playful and trendy touch to your hair with our creative pumpkin-shaped PVC hair claw clips. Crafted from premium PVC sheet, these unique clips feature a charming 3D bow design and are available in two eye-catching styles: a sweet heart-print and a bold leopard-print with red accents. Durable yet lightweight, they offer a glossy finish and a secure, non-slip grip thanks to their interlocking teeth and strong spring. Perfect for daily wear, parties, or festive occasions, these fun clips are a must-have statement accessory to elevate any hairstyle.",
+        images: [
+          { url: "cute-pumpkin-bow-hair-clip-premium-pvc-hair-claw-leopard-and-heart-print-hair-accessory-1.jpg", colorName: "Matte Sand" },
+          { url: "cute-pumpkin-bow-hair-clip-premium-pvc-hair-claw-leopard-and-heart-print-hair-accessory-2.jpg", colorName: "Matte Sand" }
+        ]
+      },
+      {
+        title: "Artistic Floral Hair Clip - Premium PVC Sheet Hair Claw with Sunflower & Lavender Patterns, Elegant Hair Accessory",
+        desc: "Add a touch of artistic charm to your hairstyle with our creative PVC sheet hair claw clips. Inspired by stained-glass art, these unique clips feature beautifully detailed floral designs—vibrant sunflowers and delicate lavender. Crafted from premium PVC sheet, they are durable, lightweight, and offer a smooth, glossy finish. The interlocking teeth and strong spring provide a secure, non-slip grip for all hair types, keeping your style effortlessly in place all day. A perfect statement accessory to elevate your daily look.",
+        images: [
+          { url: "artistic-floral-hair-clamp-premium-pvc-sheet-hair-claw-with-sunflower-and-lavender-patterns-1.jpg", colorName: "Matte Sand" },
+          { url: "artistic-floral-hair-clamp-premium-pvc-sheet-hair-claw-with-sunflower-and-lavender-patterns-2.jpg", colorName: "Matte Sand" }
+        ]
+      }
     ]
   },
   {
