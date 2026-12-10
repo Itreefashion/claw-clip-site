@@ -572,6 +572,18 @@ const productCategories = [
           { url: "exquisite-sparkling-czech-stones-hair-clip-3.jpg", colorName: "Soft Black" },
           { url: "exquisite-sparkling-czech-stones-hair-clip-4.jpg", colorName: "Deep Brown" }
         ]
+      },
+      {
+        title: "Fabric Hair Clips with Czech Rhinestones, Sparkling Floral Hairpins for Women, Glitter Hair Accessories",
+        desc: "Add a touch of sparkle to your everyday style with our elegant fabric hair clips. Each barrette is crafted from soft, high-quality fabric and beautifully embellished with dazzling Czech rhinestones arranged in delicate floral patterns. The vibrant, multi-colored crystals catch the light from every angle, creating a glamorous yet vintage-inspired look. Designed with a strong metal clip, they provide a secure, non-slip hold for all hair types. Perfect for decorating ponytails, taming flyaways, or adding a chic finish to any outfit.",
+        images: [
+          { url: "fabric-hair-clips-with-czech-rhinestones-sparkling-floral-hairpins-for-women-glitter-hair-accessories-1.jpg", colorName: "Soft Black" },
+          { url: "fabric-hair-clips-with-czech-rhinestones-sparkling-floral-hairpins-for-women-glitter-hair-accessories-2.jpg", colorName: "Soft Black" },
+          { url: "fabric-hair-clips-with-czech-rhinestones-sparkling-floral-hairpins-for-women-glitter-hair-accessories-3.jpg", colorName: "Soft Black" },
+          { url: "fabric-hair-clips-with-czech-rhinestones-sparkling-floral-hairpins-for-women-glitter-hair-accessories-4.jpg", colorName: "Soft Black" },
+          { url: "fabric-hair-clips-with-czech-rhinestones-sparkling-floral-hairpins-for-women-glitter-hair-accessories-5.jpg", colorName: "Soft Black" },
+          { url: "fabric-hair-clips-with-czech-rhinestones-sparkling-floral-hairpins-for-women-glitter-hair-accessories-6.jpg", colorName: "Deep Brown" }
+        ]
       }
     ]
   },
@@ -674,6 +686,18 @@ const productCategories = [
           { url: "autumn-and-winter-lazy-style-solid-color-large-velvet-scrunchies-5.jpg", colorName: "Soft Charcoal" },
           { url: "autumn-and-winter-lazy-style-solid-color-large-velvet-scrunchies-6.jpg", colorName: "Soft Charcoal" },
           { url: "autumn-and-winter-lazy-style-solid-color-large-velvet-scrunchies-7.jpg", colorName: "Soft Charcoal" }
+        ]
+      },
+      {
+        title: "PC Hair Fork Clip for Women, Elegant U-Shaped French Hair Pin, Durable Non-Slip Hair Stick for Updos and Buns",
+        desc: "Elevate your updo with our elegant PC hair forks. Crafted from durable, high-quality polycarbonate (PC), these French-style U-pins are built to last while remaining smooth and lightweight. The unique twisted loop design provides a secure, non-slip hold that keeps your hair firmly in place without pulling or snagging. Perfect for creating effortless buns, twists, and elegant updos, they are a versatile and stylish alternative to traditional hair ties. Available in a range of classic finishes, including black, tortoiseshell, and rich amber tones, these hair forks add a touch of sophistication to any look.",
+        images: [
+          { url: "pc-hair-fork-clip-for-women-elegant-u-shaped-french-hair-pin-durable-non-slip -hair-stick-for-updos-and-buns-1.jpg", colorName: "Soft Grey" },
+          { url: "pc-hair-fork-clip-for-women-elegant-u-shaped-french-hair-pin-durable-non-slip -hair-stick-for-updos-and-buns-3.jpg", colorName: "Soft Charcoal" },
+          { url: "pc-hair-fork-clip-for-women-elegant-u-shaped-french-hair-pin-durable-non-slip -hair-stick-for-updos-and-buns-4.jpg", colorName: "Soft Charcoal" },
+          { url: "pc-hair-fork-clip-for-women-elegant-u-shaped-french-hair-pin-durable-non-slip -hair-stick-for-updos-and-buns-5.jpg", colorName: "Soft Charcoal" },
+          { url: "pc-hair-fork-clip-for-women-elegant-u-shaped-french-hair-pin-durable-non-slip -hair-stick-for-updos-and-buns-6.jpg", colorName: "Soft Charcoal" },
+          { url: "pc-hair-fork-clip-for-women-elegant-u-shaped-french-hair-pin-durable-non-slip -hair-stick-for-updos-and-buns-2.jpg", colorName: "Soft Charcoal" }
         ]
       }
     ]
