@@ -381,7 +381,20 @@ const productCategories = [
           { url: "multi-colored-classic-medium-size-soft-square-safe-hair-claw-clip-6.jpg", colorName: "Soft Grey" },
           { url: "multi-colored-classic-medium-size-soft-square-safe-hair-claw-clip-7.jpg", colorName: "Soft Charcoal" }
         ]
-      }
+      },
+      {
+        title: "TPEE Soft Hair Claw Clips for Women, Flexible Matte Jaw Clip with Strong Grip, Comfortable Hair Accessories for Thick & Thin Hair",
+        desc: "Discover the ultimate comfort with our TPEE soft hair claw clips. Crafted from premium, flexible TPEE material, these clips feature a unique soft-touch matte finish that feels gentle against your scalp. The innovative flexible design ensures a secure yet comfortable grip without pulling or breaking your hair. Designed with a premium metal spring, they provide reliable hold for all hair types, from fine to thick. The elegant hollow oval shape and minimalist aesthetic make them perfect for daily wear, work, or relaxing at home. Available in six chic, neutral tones.",
+        images: [
+          { url: "tpee-soft-hair-claw-clips-for-women-flexible-matte-jaw-clip-with-strong-grip-3.jpg.jpg", colorName: "Soft Cream" },
+          { url: "tpee-soft-hair-claw-clips-for-women-flexible-matte-jaw-clip-with-strong-grip-1.jpg.jpg", colorName: "Soft Grey" },
+          { url: "tpee-soft-hair-claw-clips-for-women-flexible-matte-jaw-clip-with-strong-grip-2.jpg.jpg", colorName: "Soft Grey" },
+          { url: "tpee-soft-hair-claw-clips-for-women-flexible-matte-jaw-clip-with-strong-grip-4.jpg.jpg", colorName: "Soft Grey" },
+          { url: "tpee-soft-hair-claw-clips-for-women-flexible-matte-jaw-clip-with-strong-grip-5.jpg.jpg", colorName: "Soft Grey" },
+          { url: "tpee-soft-hair-claw-clips-for-women-flexible-matte-jaw-clip-with-strong-grip-6.jpg.jpg", colorName: "Soft Grey" },
+          { url: "tpee-soft-hair-claw-clips-for-women-flexible-matte-jaw-clip-with-strong-grip-7.jpg.jpg", colorName: "Soft Charcoal" }
+        ]
+      },
     ]
   },
   {
@@ -698,6 +711,18 @@ const productCategories = [
           { url: "pc-hair-fork-clip-for-women-elegant-u-shaped-french-hair-pin-durable-non-slip -hair-stick-for-updos-and-buns-5.jpg", colorName: "Soft Charcoal" },
           { url: "pc-hair-fork-clip-for-women-elegant-u-shaped-french-hair-pin-durable-non-slip -hair-stick-for-updos-and-buns-6.jpg", colorName: "Soft Charcoal" },
           { url: "pc-hair-fork-clip-for-women-elegant-u-shaped-french-hair-pin-durable-non-slip -hair-stick-for-updos-and-buns-2.jpg", colorName: "Soft Charcoal" }
+        ]
+      },
+      {
+        title: "PC Plastic Comb Headband for Women, Non-Slip Hair Hoop with Teeth, Durable Hairband for Thick & Thin Hair",
+        desc: "Keep your hair perfectly in place with our premium PC comb headbands. Crafted from durable, high-quality polycarbonate (PC), these headbands are built to last while remaining lightweight and comfortable. Featuring a unique wide-tooth comb design, they provide a secure, non-slip grip that holds hair firmly without causing headaches or leaving marks. The polished finish and classic color options—including sleek black, rich tortoiseshell, and elegant neutrals—make them a versatile accessory for any outfit. Perfect for daily wear, work, or keeping flyaways at bay.",
+        images: [
+          { url: "pc-plastic-comb-headband-for-women-non-slip-hair-hoop-with-teeth-durable-hairband-for-thick-and-thin hair-2.jpg", colorName: "Soft Grey" },
+          { url: "pc-plastic-comb-headband-for-women-non-slip-hair-hoop-with-teeth-durable-hairband-for-thick-and-thin hair-1.jpg", colorName: "Soft Charcoal" },
+          { url: "pc-plastic-comb-headband-for-women-non-slip-hair-hoop-with-teeth-durable-hairband-for-thick-and-thin hair-3.jpg", colorName: "Soft Charcoal" },
+          { url: "pc-plastic-comb-headband-for-women-non-slip-hair-hoop-with-teeth-durable-hairband-for-thick-and-thin hair-4.jpg", colorName: "Soft Charcoal" },
+          { url: "pc-plastic-comb-headband-for-women-non-slip-hair-hoop-with-teeth-durable-hairband-for-thick-and-thin hair-5.jpg", colorName: "Soft Charcoal" },
+          { url: "pc-plastic-comb-headband-for-women-non-slip-hair-hoop-with-teeth-durable-hairband-for-thick-and-thin hair-6.jpg", colorName: "Soft Charcoal" }
         ]
       }
     ]
