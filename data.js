@@ -386,13 +386,13 @@ const productCategories = [
         title: "TPEE Soft Hair Claw Clips for Women, Flexible Matte Jaw Clip with Strong Grip, Comfortable Hair Accessories for Thick & Thin Hair",
         desc: "Discover the ultimate comfort with our TPEE soft hair claw clips. Crafted from premium, flexible TPEE material, these clips feature a unique soft-touch matte finish that feels gentle against your scalp. The innovative flexible design ensures a secure yet comfortable grip without pulling or breaking your hair. Designed with a premium metal spring, they provide reliable hold for all hair types, from fine to thick. The elegant hollow oval shape and minimalist aesthetic make them perfect for daily wear, work, or relaxing at home. Available in six chic, neutral tones.",
         images: [
-          { url: "tpee-soft-hair-claw-clips-for-women-flexible-matte-jaw-clip-with-strong-grip-3.jpg.jpg", colorName: "Soft Cream" },
-          { url: "tpee-soft-hair-claw-clips-for-women-flexible-matte-jaw-clip-with-strong-grip-1.jpg.jpg", colorName: "Soft Grey" },
-          { url: "tpee-soft-hair-claw-clips-for-women-flexible-matte-jaw-clip-with-strong-grip-2.jpg.jpg", colorName: "Soft Grey" },
-          { url: "tpee-soft-hair-claw-clips-for-women-flexible-matte-jaw-clip-with-strong-grip-4.jpg.jpg", colorName: "Soft Grey" },
-          { url: "tpee-soft-hair-claw-clips-for-women-flexible-matte-jaw-clip-with-strong-grip-5.jpg.jpg", colorName: "Soft Grey" },
-          { url: "tpee-soft-hair-claw-clips-for-women-flexible-matte-jaw-clip-with-strong-grip-6.jpg.jpg", colorName: "Soft Grey" },
-          { url: "tpee-soft-hair-claw-clips-for-women-flexible-matte-jaw-clip-with-strong-grip-7.jpg.jpg", colorName: "Soft Charcoal" }
+          { url: "tpee-soft-hair-claw-clips-for-women-flexible-matte-jaw-clip-with-strong-grip-3.jpg", colorName: "Soft Cream" },
+          { url: "tpee-soft-hair-claw-clips-for-women-flexible-matte-jaw-clip-with-strong-grip-1.jpg", colorName: "Soft Grey" },
+          { url: "tpee-soft-hair-claw-clips-for-women-flexible-matte-jaw-clip-with-strong-grip-2.jpg", colorName: "Soft Grey" },
+          { url: "tpee-soft-hair-claw-clips-for-women-flexible-matte-jaw-clip-with-strong-grip-4.jpg", colorName: "Soft Grey" },
+          { url: "tpee-soft-hair-claw-clips-for-women-flexible-matte-jaw-clip-with-strong-grip-5.jpg", colorName: "Soft Grey" },
+          { url: "tpee-soft-hair-claw-clips-for-women-flexible-matte-jaw-clip-with-strong-grip-6.jpg", colorName: "Soft Grey" },
+          { url: "tpee-soft-hair-claw-clips-for-women-flexible-matte-jaw-clip-with-strong-grip-7.jpg", colorName: "Soft Charcoal" }
         ]
       },
     ]
