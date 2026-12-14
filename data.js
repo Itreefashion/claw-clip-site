@@ -403,7 +403,7 @@ const productCategories = [
     series: [
       {
         title: "Novelty Drink Bottle Hair Claw Clips, Glitter Acrylic Jaw Clip for Women, Funny Party Hair Accessories",
-        desc: "Make a bold, playful statement with these quirky drink bottle hair claw clips. Crafted from premium glitter acrylic, these unique clips come in four fun styles—whiskey, red wine, beer, and a pink cocktail. Featuring hilarious quotes like "Sip happens," "Cheers," and "Beer o'clock," they add a vibrant, party-ready vibe to any outfit. Despite their lightweight feel, the durable interlocking teeth and strong metal spring ensure a secure, non-slip grip for all hair types. Perfect for festivals, parties, or as a funny gift for friends who love a good drink.",
+        desc: "Make a bold, playful statement with these quirky drink bottle hair claw clips. Crafted from premium glitter acrylic, these unique clips come in four fun styles—whiskey, red wine, beer, and a pink cocktail. Featuring hilarious quotes like Sip happens, Cheers, and Beer o'clock, they add a vibrant, party-ready vibe to any outfit. Despite their lightweight feel, the durable interlocking teeth and strong metal spring ensure a secure, non-slip grip for all hair types. Perfect for festivals, parties, or as a funny gift for friends who love a good drink.",
         images: [
           { url: "new-creative-sparkling-bottle-shape-hair-claw-clip-party-personalized-funny-hair-accessories-1.jpg", colorName: "Matte Sand" },
           { url: "new-creative-sparkling-bottle-shape-hair-claw-clip-party-personalized-funny-hair-accessories-2.jpg", colorName: "Matte Sand" },
