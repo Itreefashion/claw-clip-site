@@ -180,7 +180,7 @@ const productCategories = [
         title: "Pastel Marble Acetate Hair Claw Clips – Iridescent Glitter Large Claw Clip for Thick Hair",
         desc: "Crafted from premium cellulose acetate, these pastel marble hair claw clips combine a smooth, hand-polished finish with a strong, comfortable hold. The seamless design helps prevent snagging and hair breakage, making them a gentle everyday choice for thick, fine, or curly hair. Each clip features a unique marbled, floral, or iridescent effect with subtle gold flakes, adding an elegant yet playful touch to quiet-luxury and Y2K hairstyles. Durable spring mechanisms keep updos secure from office hours to evening events. Available in multiple pastel shades, ideal for boutique retail, gifting, or custom wholesale collections with private-label packaging.",
         images: [
-          { url: "pastel-marble-acetate-hair-claw-clip-2.jpg", colorName: "Amber Tortoise" },
+          { url: "pastel-marble-acetate-hair-claw-clip-14.jpg", colorName: "Amber Tortoise" },
           { url: "pastel-marble-acetate-hair-claw-clip-9.jpg", colorName: "Dark Tortoise" },
           { url: "pastel-marble-acetate-hair-claw-clip-3.jpg", colorName: "Light Tortoise" },
           { url: "pastel-marble-acetate-hair-claw-clip-3.jpg", colorName: "Light Tortoise" },
@@ -194,7 +194,7 @@ const productCategories = [
           { url: "pastel-marble-acetate-hair-claw-clip-11.jpg", colorName: "Light Tortoise" },
           { url: "pastel-marble-acetate-hair-claw-clip-12.jpg", colorName: "Light Tortoise" },
           { url: "pastel-marble-acetate-hair-claw-clip-13.jpg", colorName: "Light Tortoise" },
-          { url: "pastel-marble-acetate-hair-claw-clip-14.jpg", colorName: "Light Tortoise" }
+          { url: "pastel-marble-acetate-hair-claw-clip-2.jpg", colorName: "Light Tortoise" }
         ]
       },
       {
