@@ -183,7 +183,6 @@ const productCategories = [
           { url: "pastel-marble-acetate-hair-claw-clip-14.jpg", colorName: "Amber Tortoise" },
           { url: "pastel-marble-acetate-hair-claw-clip-9.jpg", colorName: "Dark Tortoise" },
           { url: "pastel-marble-acetate-hair-claw-clip-3.jpg", colorName: "Light Tortoise" },
-          { url: "pastel-marble-acetate-hair-claw-clip-3.jpg", colorName: "Light Tortoise" },
           { url: "pastel-marble-acetate-hair-claw-clip-4.jpg", colorName: "Light Tortoise" },
           { url: "pastel-marble-acetate-hair-claw-clip-5.jpg", colorName: "Light Tortoise" },
           { url: "pastel-marble-acetate-hair-claw-clip-6.jpg", colorName: "Light Tortoise" },
