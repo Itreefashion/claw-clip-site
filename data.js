@@ -197,6 +197,16 @@ const productCategories = [
         ]
       },
       {
+        title: "Cute Cartoon Cat Hair Claw Clips – 3D Glossy Kitty Jaw Clip for Women & Girls",
+        desc: "Add a playful touch to everyday hairstyles with these cute cartoon cat hair claw clips. Designed with a glossy 3D character shape, colorful bows, and detailed outfits, each clip combines a fun Y2K and kawaii aesthetic with a practical strong-hold grip. The smooth, rounded teeth are gentle on hair and help prevent snagging, while the durable spring keeps buns, half-up styles, and ponytails secure. Available in pearl white, glossy black, chocolate brown, and cream yellow. Ideal for boutiques, gift shops, party favors, and wholesale hair accessory collections with custom colors or packaging available.",
+        images: [
+          { url: "cute-cartoon-cat-acetate-hair-claw-clips-3d-glossy-kitty-jaw-clip-for-women-and-girls-2.jpg", colorName: "Amber Tortoise" },
+          { url: "cute-cartoon-cat-acetate-hair-claw-clips-3d-glossy-kitty-jaw-clip-for-women-and-girls-3.jpg", colorName: "Dark Tortoise" },
+          { url: "cute-cartoon-cat-acetate-hair-claw-clips-3d-glossy-kitty-jaw-clip-for-women-and-girls-4.jpg", colorName: "Dark Tortoise" },
+          { url: "cute-cartoon-cat-acetate-hair-claw-clips-3d-glossy-kitty-jaw-clip-for-women-and-girls-1.jpg", colorName: "Light Tortoise" }
+        ]
+      },
+      {
         title: "Cherry Acetate Hair Claw Clip",
         desc: "Cherry Crystal Acetate Hair Claw for everyday elegance.",
         images: [
